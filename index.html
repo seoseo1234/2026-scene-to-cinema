@@ -99,8 +99,9 @@ pre.out{margin:0;white-space:pre-wrap;font:14px/1.7 var(--sans);background:var(-
 .film{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .poster{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:0;padding:0;width:100%;display:block;cursor:pointer}
 .poster[disabled]{cursor:default}
-.poster svg,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.poster:not([disabled]):hover svg,.poster:not([disabled]):hover img{transform:scale(1.04)}
+.poster svg,.poster img,.poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.poster:not([disabled]):hover svg,.poster:not([disabled]):hover img,.poster:not([disabled]):hover video{transform:scale(1.04)}
+.poster video{pointer-events:none;background:#000}
 .poster .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72))}
 .poster .lbl{position:absolute;left:14px;top:14px;background:rgba(11,12,16,.8);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(245,241,232,.94);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -744,7 +745,9 @@ const POSTER = {
 const liked = store.get('liked', {});
 $('film-list').innerHTML = CONFIG.sampleVideos.map(v => {
   const url = safeUrl(v.videoUrl), thumb = safeUrl(v.thumbnailUrl), ready = !!url;
-  const art = thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : (POSTER[v.id] || '');
+  const art = thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">`
+    : ready ? `<video class="prev" src="${esc(url)}#t=3" muted playsinline loop preload="metadata" tabindex="-1" aria-hidden="true"></video>`
+    : (POSTER[v.id] || '');
   const label = `${v.schoolLevel} · ${v.style}`;
   const rows = [['대상', v.targetAudience], ['활용 장면', v.useCase], ['핵심 메시지', v.message], ['사용 도구', v.tools]].filter(r => r[1]);
   return `<article class="film rv">
@@ -973,13 +976,14 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
 
   /* film cards: 3D tilt + poster parallax */
   document.querySelectorAll('.film').forEach(card => {
-    const art = card.querySelector('.poster svg, .poster img');
+    const art = card.querySelector('.poster svg, .poster img, .poster video');
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       card.style.transform = `perspective(1000px) rotateX(${-y * 7}deg) rotateY(${x * 9}deg) translateY(-6px)`;
       if (art) art.style.transform = `scale(1.1) translate(${-x * 16}px,${-y * 10}px)`;
     });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; if (art) art.style.transform = ''; });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; if (art) art.style.transform = ''; if (art && art.tagName === 'VIDEO') art.pause(); });
+    if (art && art.tagName === 'VIDEO') card.addEventListener('pointerenter', () => { const pr = art.play(); if (pr) pr.catch(() => {}); });
   });
 
   /* style screen: sweep the cursor left→right to change style */
