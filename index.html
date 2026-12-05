@@ -618,14 +618,14 @@ const CONFIG = {
   showPlannedResources: false, // true면 '준비 중' 자료도 준비 중 표시와 함께 노출
   sampleVideos: [
     { id:'elementary', schoolLevel:'초등', style:'3D 애니메이션',
-      title:'AI 활용 가이드 (초등학생용)', videoUrl:'videos/elementary.mp4', thumbnailUrl:'', durationSeconds:93,
-      targetAudience:'', useCase:'', message:'', tools:'', process:'', captionsUrl:'' },
-    { id:'middle', schoolLevel:'중등', style:'2D 만화',
-      title:'', videoUrl:'videos/middle.mp4', thumbnailUrl:'', durationSeconds:40,
-      targetAudience:'', useCase:'', message:'', tools:'', process:'', captionsUrl:'' },
+      title:'생성형 AI 사용 가이드', videoUrl:'videos/elementary.mp4', still:'videos/elementary-still.jpg', thumbnailUrl:'', durationSeconds:93,
+      targetAudience:'', useCase:'AI 사용 약속 안내', message:'6가지 약속으로 AI를 바르게', tools:'', process:'', captionsUrl:'' },
+    { id:'middle', schoolLevel:'중등', style:'2D 애니메이션',
+      title:'스스로 확인하는 AI 활용', videoUrl:'videos/middle.mp4', still:'videos/middle-still.jpg', thumbnailUrl:'', durationSeconds:40,
+      targetAudience:'', useCase:'교실·도서관·집', message:'AI 답도 직접 확인하기', tools:'', process:'', captionsUrl:'' },
     { id:'high', schoolLevel:'고등', style:'실사 시네마틱',
-      title:'', videoUrl:'videos/high.mp4', thumbnailUrl:'', durationSeconds:39,
-      targetAudience:'', useCase:'', message:'', tools:'', process:'', captionsUrl:'' }
+      title:'함께 검토하는 AI 활용', videoUrl:'videos/high.mp4', still:'videos/high-still.jpg', thumbnailUrl:'', durationSeconds:39,
+      targetAudience:'', useCase:'도서관·자습 협업', message:'AI 결과를 함께 읽고 직접 정리', tools:'', process:'', captionsUrl:'' }
   ],
   resources: [
     { id:'skill-practice', status:'confirmed', label:'Behance 레퍼런스로 나만의 Gemini 스킬 만들기' },
@@ -641,9 +641,9 @@ const CONFIG = {
 };
 
 const STYLE_NOTES = {
-  elementary: [['카메라','눈높이로 천천히'],['색감','따뜻한 파스텔']],
-  middle: [['카메라','칸 나누기·클로즈업'],['색감','선명한 원색']],
-  high: [['카메라','역광·긴 호흡'],['색감','차분한 자연광']]
+  elementary: [['연출','캐릭터·로봇이 함께하는 안내'],['색감','밝고 따뜻한 파스텔']],
+  middle: [['연출','교실→도서관→집 장면 전환'],['색감','수채화풍 배경, 자연광']],
+  high: [['연출','어두운 도서관→밝은 창가'],['색감','저채도 시네마 톤']]
 };
 
 const STEPS = [
@@ -746,7 +746,7 @@ const liked = store.get('liked', {});
 $('film-list').innerHTML = CONFIG.sampleVideos.map(v => {
   const url = safeUrl(v.videoUrl), thumb = safeUrl(v.thumbnailUrl), ready = !!url;
   const art = thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">`
-    : ready ? `<video class="prev" src="${esc(url)}#t=3" muted playsinline loop preload="metadata" tabindex="-1" aria-hidden="true"></video>`
+    : ready ? `<video class="prev" src="${esc(url)}"${safeUrl(v.still) ? ` poster="${esc(safeUrl(v.still))}" preload="none"` : ' preload="metadata"'} muted playsinline loop tabindex="-1" aria-hidden="true"></video>`
     : (POSTER[v.id] || '');
   const label = `${v.schoolLevel} · ${v.style}`;
   const rows = [['대상', v.targetAudience], ['활용 장면', v.useCase], ['핵심 메시지', v.message], ['사용 도구', v.tools]].filter(r => r[1]);
@@ -794,7 +794,7 @@ $('film-list').addEventListener('click', e => {
 
 /* ---------- style switcher ---------- */
 const scr = $('screen');
-scr.innerHTML = CONFIG.sampleVideos.map(v => `<div data-s="${v.id}">${POSTER[v.id]}</div>`).join('');
+scr.innerHTML = CONFIG.sampleVideos.map(v => `<div data-s="${v.id}">${safeUrl(v.still) ? `<img src="${esc(safeUrl(v.still))}" alt="${esc(v.schoolLevel + ' ' + v.style + ' 예시 장면')}" style="width:100%;height:100%;object-fit:cover;display:block">` : POSTER[v.id]}</div>`).join('');
 $('sw-chips').innerHTML = CONFIG.sampleVideos.map(v => `<button type="button" class="chip" data-s="${v.id}">${esc(v.schoolLevel)} · ${esc(v.style)}</button>`).join('');
 let swIdx = 0, swTimer = null;
 function setStyle(id){
