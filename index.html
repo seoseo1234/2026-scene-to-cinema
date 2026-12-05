@@ -759,7 +759,7 @@ $('film-list').innerHTML = CONFIG.sampleVideos.map(v => {
       <div class="film-meta"><span class="tag gold">${esc(v.schoolLevel)}</span><span class="tag">${esc(v.style)}</span>${fmt(v.durationSeconds) ? `<span class="tag">${fmt(v.durationSeconds)}</span>` : ''}</div>
       <h3>${esc(v.title || `${v.schoolLevel} ${v.style} 예시 작품`)}</h3>
       ${rows.length ? `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`
-        : `<p class="pending">영상 등록 후 공개됩니다.</p>`}
+        : ''}
       ${ready ? `<button type="button" class="btn btn-solid btn-sm" data-play="${esc(v.id)}">영상 재생</button>` : ''}
       <button type="button" class="like" data-like="${esc(v.id)}" aria-pressed="${!!liked[v.id]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4C11.8 6.1 13.2 5 15.2 5c3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg><span>${liked[v.id] ? '좋아요 ✓' : '좋아요'}</span></button>
     </div>
