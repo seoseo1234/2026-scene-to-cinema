@@ -134,7 +134,7 @@ pre.out{margin:0;white-space:pre-wrap;font:14px/1.7 var(--sans);background:var(-
 .reel{margin-top:40px;position:relative;background:#121318;border-radius:10px;padding:34px 0}
 .reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 12px 7px,#08090C 4.5px,transparent 5px) 0 0/28px 14px repeat-x}
 .reel::before{top:10px}.reel::after{bottom:10px}
-.frames{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px;scrollbar-width:thin}
+.frames{display:grid;grid-template-columns:repeat(6,minmax(200px,1fr));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px;scrollbar-width:thin}
 .frame{scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
 .frame:hover{border-color:#6b6e78}
 .frame[aria-selected=true]{border-color:var(--accent);background:linear-gradient(180deg,rgba(213,183,122,.14),var(--surface) 70%);transform:translateY(-3px)}
@@ -194,6 +194,27 @@ pre.out{margin:0;white-space:pre-wrap;font:14px/1.7 var(--sans);background:var(-
 .feat li span{color:var(--muted)}
 .feat .tag{margin-left:6px;font-size:12px;padding:1px 8px;vertical-align:2px}
 .fine{font-size:13px;color:var(--muted);margin:0}
+
+/* fact check + ending card */
+.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.fc-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:8px}
+.fc-card .no{font-family:var(--serif);font-size:42px;line-height:1;color:var(--border)}
+.fc-card .en{margin:6px 0 0}
+.fc-card p:not(.en){margin:0;color:var(--muted);font-size:15px}
+.verdicts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.v{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:rgba(120,190,140,.16);color:#9fd6ad}.v.part{background:rgba(213,183,122,.16);color:var(--accent)}
+.v.bad{background:rgba(226,96,86,.16);color:#f0a199}.v.na{background:rgba(163,166,176,.14);color:var(--muted)}
+.fc-ex{margin-top:20px;padding:22px 26px;border:1px dashed var(--border);border-radius:14px}
+.fc-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--border);font-size:15px;margin-top:12px}
+.fc-row+.fc-row{margin-top:0}
+.fc-row .t{font-family:var(--serif);color:var(--accent);font-size:18px}
+.fc-row .muted{font-size:13px}
+.ending{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center;padding:30px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.ending .en{margin-bottom:4px}
+.ending figure{margin:0;display:grid;gap:12px}
+.ending img{width:100%;height:auto;display:block;border-radius:12px;background:#000;padding:clamp(14px,3vw,28px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ending:hover img{transform:scale(1.02)}
 
 /* get + ready */
 .get{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:40px}
@@ -295,9 +316,9 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .pillar{transition:opacity .3s}
 .pillar h3,.pillar .go,.pillar .k{display:inline-block;transition:transform .3s}
 .pillar:hover h3{transform:translateX(6px)}.pillar:hover .go{transform:translateX(10px)}.pillar:hover .k{transform:scale(1.15)}
-.fx :is(.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li){position:relative}
-.fx :is(.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:4;background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(213,183,122,.13),transparent 50%)}
-.fx :is(.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li):hover::after{opacity:1}
+.fx :is(.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li,.fc-card,.ending){position:relative}
+.fx :is(.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li,.fc-card,.ending)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:4;background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(213,183,122,.13),transparent 50%)}
+.fx :is(.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li,.fc-card,.ending):hover::after{opacity:1}
 .fx .feat li{transition:transform .3s}.fx .feat li:hover{transform:translateX(6px)}
 .fx .screen{cursor:ew-resize}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.js .rv{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
@@ -305,7 +326,8 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media (max-width:1020px){
   .hero h1{font-size:clamp(38px,9vw,80px)}
   .films{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero .wrap,.get,.apply,.switch,.detail{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.get,.apply,.switch,.detail,.ending{grid-template-columns:minmax(0,1fr)}
+  .fc{grid-template-columns:minmax(0,1fr)}
   .chapters{grid-template-columns:minmax(0,1fr);gap:34px}
   .ch,.ch:first-child,.ch:last-child{border-radius:14px;border-left:1px solid var(--border)}
   .hand{right:auto;left:50%;top:auto;bottom:-34px;transform:translateX(-50%) rotate(90deg)}
@@ -316,13 +338,14 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media (max-width:760px){
   .films,.kit,.dlg-body,.booth{grid-template-columns:minmax(0,1fr)}
   .nav ul{display:none}
-  .frames{grid-template-columns:repeat(5,minmax(180px,72%))}
+  .frames{grid-template-columns:repeat(6,minmax(180px,72%))}
   .io{grid-template-columns:minmax(0,1fr)}.io span{transform:rotate(90deg);justify-self:center}
 }
 @media (max-width:600px){
   .pillars{grid-template-columns:minmax(0,1fr)}
   .pillar,.pillar+.pillar{padding:20px 0;border-left:0;border-bottom:1px solid var(--border)}
   .share,.now{grid-template-columns:minmax(0,1fr)}
+  .fc-row{grid-template-columns:40px minmax(0,1fr)}.fc-row .v{justify-self:start;grid-column:2}.fc-row .muted{grid-column:2}
   .ctas .btn{flex:1 1 100%}
   .stats li{padding-right:10px}.stats li+li{padding-left:12px}
   .film-body,.tool,.panel,.booth>div,.scrub,.ready,.detail,.sw-info{padding-left:18px;padding-right:18px}
@@ -340,6 +363,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
       <li><a href="#process">제작 과정</a></li>
       <li><a href="#journey">150분 여정</a></li>
       <li><a href="#toolkit">툴킷</a></li>
+      <li><a href="#factcheck">검증</a></li>
       <li><a href="#get">제공 내용</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#apply">신청 안내</a></li>
@@ -356,14 +380,16 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
       <p class="en">A three-chapter workshop for teachers</p>
       <h1><span>상상을 장면으로,</span><span>장면을 영화로</span></h1>
       <p class="sub">AI 스킬 제작부터 시네마틱 영상·음악 완성까지</p>
+      <p class="sub2">교육자료를 영화처럼! 나만의 Gemini 스킬로 대본을, Flow 리믹스 도구로 장면을, Vids로 음악과 출처까지.</p>
       <ul class="stats" aria-label="연수 개요">
         <li><b>3</b><span>차시</span></li>
         <li><b>150</b><span>분</span></li>
         <li><b>1</b><span>편의 교육영상 완성</span></li>
       </ul>
       <div class="badges">
-        <span class="tag gold">나만의 Gemini 스킬</span>
-        <span class="tag gold">강사 리믹스 Flow 도구</span>
+        <span class="tag gold">3차시 · 150분</span>
+        <span class="tag gold">결과물 1편</span>
+        <span class="tag gold">준비물: 노트북과 Google 계정</span>
       </div>
       <div class="ctas">
         <a class="btn btn-solid" href="#films">예시 작품 감상하기</a>
@@ -383,25 +409,25 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
         <rect x="40" y="40" width="480" height="440" rx="6" fill="#050608"/>
         <rect x="46" y="40" width="22" height="440" fill="url(#holes)"/>
         <rect x="492" y="40" width="22" height="440" fill="url(#holes)"/>
-        <g class="fr" data-ch="0" tabindex="0" role="link" aria-label="1차시 자료가 이야기로 보기" transform="translate(84 54)">
+        <g class="fr" data-ch="0" tabindex="0" role="link" aria-label="1차시 문서에서 나만의 AI 대본 작가까지 보기" transform="translate(84 54)">
           <rect width="392" height="124" rx="3" fill="url(#fg)"/>
           <rect x="22" y="18" width="70" height="90" rx="3" fill="#2a2d36"/>
           <rect x="30" y="30" width="54" height="5" rx="2" fill="#6b6e78"/><rect x="30" y="42" width="44" height="4" rx="2" fill="#4a4d57"/><rect x="30" y="52" width="50" height="4" rx="2" fill="#4a4d57"/><rect x="30" y="62" width="38" height="4" rx="2" fill="#4a4d57"/><rect x="30" y="76" width="54" height="20" rx="2" fill="#3a3d47"/>
           <path d="M108 63h40" stroke="#D5B77A" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M146 58l8 5-8 5" fill="none" stroke="#D5B77A" stroke-width="1.5"/>
           <rect x="170" y="24" width="96" height="58" rx="3" fill="#2a2d36"/><rect x="180" y="34" width="40" height="5" rx="2" fill="#D5B77A" opacity=".8"/><rect x="180" y="46" width="72" height="4" rx="2" fill="#4a4d57"/><rect x="180" y="56" width="60" height="4" rx="2" fill="#4a4d57"/>
           <rect x="280" y="24" width="96" height="58" rx="3" fill="#2a2d36"/><circle cx="306" cy="53" r="14" fill="#3a3d47"/><rect x="328" y="44" width="38" height="4" rx="2" fill="#4a4d57"/><rect x="328" y="54" width="30" height="4" rx="2" fill="#4a4d57"/>
-          <text x="170" y="108" fill="#A3A6B0" font-size="13" font-family="Noto Sans KR,sans-serif">1차시 · 자료가 이야기로</text>
+          <text x="170" y="108" fill="#A3A6B0" font-size="13" font-family="Noto Sans KR,sans-serif">1차시 · 문서에서 AI 대본 작가까지</text>
         </g>
-        <g class="fr" data-ch="1" tabindex="0" role="link" aria-label="2차시 이야기가 영화로 보기" transform="translate(84 192)">
+        <g class="fr" data-ch="1" tabindex="0" role="link" aria-label="2차시 스토리보드를 영화로 보기" transform="translate(84 192)">
           <rect width="392" height="124" rx="3" fill="url(#fg)"/>
           <g fill="#22252D" stroke="#4a4d57"><rect x="20" y="18" width="80" height="50" rx="2"/><rect x="112" y="18" width="80" height="50" rx="2"/><rect x="204" y="18" width="80" height="50" rx="2"/></g>
           <circle cx="48" cy="44" r="9" fill="#6b6e78"/><path d="M38 66c4-10 16-10 20 0" fill="#6b6e78"/><circle cx="74" cy="48" r="7" fill="#4a4d57"/>
           <path d="M120 60l18-20 14 12 10-8 22 16z" fill="#4a4d57"/>
           <circle cx="232" cy="42" r="8" fill="#6b6e78"/><circle cx="258" cy="42" r="8" fill="#6b6e78"/><path d="M212 36h10M268 36h10" stroke="#D5B77A"/>
           <rect x="300" y="18" width="74" height="50" rx="2" fill="none" stroke="#D5B77A" stroke-dasharray="3 3"/><text x="337" y="48" fill="#D5B77A" font-size="12" text-anchor="middle" font-family="Noto Sans KR,sans-serif">씬 4…</text>
-          <text x="20" y="104" fill="#A3A6B0" font-size="13" font-family="Noto Sans KR,sans-serif">2차시 · 이야기가 영화로</text>
+          <text x="20" y="104" fill="#A3A6B0" font-size="13" font-family="Noto Sans KR,sans-serif">2차시 · 스토리보드를 영화로</text>
         </g>
-        <g class="fr" data-ch="2" tabindex="0" role="link" aria-label="3차시 영화에 감정을 더하다 보기" transform="translate(84 330)">
+        <g class="fr" data-ch="2" tabindex="0" role="link" aria-label="3차시 음악, 엔딩 표기, 근거 검증으로 완성 보기" transform="translate(84 330)">
           <rect width="392" height="136" rx="3" fill="url(#sky)"/>
           <circle cx="290" cy="92" r="60" fill="url(#sun)"/>
           <path d="M0 104c60-24 120-26 190-8s140 14 202-6v46H0z" fill="#2c2a2e"/>
@@ -410,7 +436,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
           <circle cx="216" cy="104" r="6" fill="#111"/><rect x="211" y="109" width="10" height="16" rx="4" fill="#111"/>
           <circle cx="236" cy="107" r="5" fill="#111"/><rect x="232" y="111" width="8" height="13" rx="3" fill="#111"/>
           <g fill="#F5F1E8" opacity=".9"><rect x="16" y="14" width="3" height="12"/><rect x="22" y="10" width="3" height="16"/><rect x="28" y="16" width="3" height="10"/><rect x="34" y="12" width="3" height="14"/></g>
-          <text x="44" y="25" fill="#F5F1E8" font-size="13" font-family="Noto Sans KR,sans-serif">3차시 · 영화에 감정을 더하다</text>
+          <text x="44" y="25" fill="#F5F1E8" font-size="13" font-family="Noto Sans KR,sans-serif">3차시 · 음악·엔딩·검증으로 완성</text>
         </g>
       </g>
     </svg>
@@ -471,10 +497,9 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
       <label for="minute" class="small muted" style="display:block;margin-top:10px">슬라이더를 움직여 보세요</label>
       <input type="range" id="minute" min="0" max="149" value="0" step="1">
       <div class="now"><p class="en" id="now-en">Now</p><p id="now-txt"></p></div>
-      <p class="small muted" style="margin:10px 0 0">2·3차시 세부 시간은 예시입니다.</p>
     </div>
     <div class="chapters" id="chapters"></div>
-    <p class="quote rv">“2차시엔 영화를 만들고, 3차시엔 음악감독이 됩니다.”</p>
+    <p class="quote rv">“2차시엔 영화를 만들고, 3차시엔 음악과 근거로 완성합니다.”</p>
   </div>
 </section>
 
@@ -497,43 +522,86 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
       <article class="tool rv">
         <div class="who"><span class="tag gold">강사 직접 제작</span></div>
         <h3>강사 리믹스 Flow 도구</h3>
-        <p>장면 제작을 더 편리하게!</p>
+        <p>Google Flow를 리믹스해 장면 제작을 편하게 만든 도구입니다.</p>
         <ul class="feat">
-          <li><b>한국어 스토리보드 <span class="tag">시연 예정</span></b></li>
-          <li><b>스타일·캐릭터 유지 <span class="tag">시연 예정</span></b></li>
-          <li><b>장면 연결·수정 <span class="tag">시연 예정</span></b></li>
+          <li><b>한국어 대사</b></li>
+          <li><b>씬 구성·길이 추천</b></li>
+          <li><b>캐릭터·목소리 일관성</b></li>
+          <li><b>장면 연결·개별 수정</b></li>
         </ul>
+        <p class="fine">이런 기능을 목표로 설계했으며, 실제 동작은 연수에서 시연합니다.</p>
       </article>
     </div>
   </div>
 </section>
 
+<!-- FACT CHECK -->
+<section class="band" id="factcheck" aria-labelledby="fc-h">
+  <div class="wrap">
+    <p class="en rv">Fact Check</p>
+    <h2 id="fc-h" class="rv">멋진 장면 다음은, 믿을 수 있는 내용.</h2>
+    <p class="lead rv">1차시엔 대본을, 3차시엔 완성 영상을 가이드 원문과 대조하는 <b style="color:var(--ink)">이중 검증</b>.</p>
+    <div class="fc">
+      <article class="fc-card rv"><span class="no">01</span><p class="en">Source</p><h3>원문 근거 찾기</h3><p>에듀테크 가이드의 수칙·근거를 찾습니다.</p></article>
+      <article class="fc-card rv"><span class="no">02</span><p class="en">Compare</p><h3>영상과 비교</h3><p>대사·자막·장면을 네 단계로 판정합니다.</p>
+        <div class="verdicts"><span class="v ok">일치</span><span class="v part">일부 불일치</span><span class="v bad">불일치</span><span class="v na">확인 불가</span></div></article>
+      <article class="fc-card rv"><span class="no">03</span><p class="en">Review</p><h3>기록하고 판단</h3><p>근거 위치·영상 시간·수정 제안을 기록하고, 교사가 최종 판단합니다.</p></article>
+    </div>
+    <div class="fc-ex rv" aria-label="검증 기록 예시">
+      <div class="row" style="justify-content:space-between"><h3>검증 기록 예시</h3><span class="tag">예시 화면</span></div>
+      <div class="fc-row"><span class="t">0:12</span><span>“AI 답은 그대로 믿지 말고 확인해요”</span><span class="v ok">일치</span><span class="muted">가이드 ○쪽</span></div>
+      <div class="fc-row"><span class="t">0:27</span><span>“AI가 만든 그림은 마음대로 써도 돼요”</span><span class="v bad">불일치</span><span class="muted">대사 수정 제안</span></div>
+    </div>
+    <p class="fine rv" style="margin-top:14px">AI 검증은 교사의 판단을 돕는 도구일 뿐, 내용의 정확성을 보증하지 않습니다.</p>
+
+    <div class="ending rv">
+      <div>
+        <p class="en">Ending Card</p>
+        <h3>영상 마지막 화면까지 책임 있게</h3>
+        <ul class="list" style="margin-top:14px">
+          <li><span><b>출처 표기</b> — 자료명·발행기관·URL 또는 쪽수</span></li>
+          <li><span><b>서울특별시교육청 로고 + AI 생성 영상 안내</b></span></li>
+          <li><span><b>음악·이미지·영상 소스</b>의 이용 조건 점검</span></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="assets/ai-badge.png" width="1200" height="249" alt="서울특별시교육청 로고와 'AI 생성 영상 — 본 영상은 AI 기술을 활용해 제작되었습니다' 안내 배지" loading="lazy">
+        <figcaption class="fine">3차시에 Google Vids로 엔딩 화면에 넣는 배지 예시. 로고 삽입은 교육청의 후원·인증을 뜻하지 않으며, 외부 공개 전 로고 사용 기준을 확인합니다.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- GET + READY -->
-<section class="band" id="get" aria-labelledby="get-h">
+<section class="band dark" id="get" aria-labelledby="get-h">
   <div class="wrap">
     <p class="en rv">What You Get</p>
-    <h2 id="get-h" class="rv">가져가는 것</h2>
+    <h2 id="get-h" class="rv">준비는 가볍게, 자료는 넉넉히</h2>
+    <div class="ready rv">
+      <p class="en" style="margin-bottom:4px">Minimal Kit</p>
+      <div class="row" style="justify-content:space-between"><h3>준비물은 노트북과 Google 계정이면 충분합니다.</h3><span class="small muted" id="ready-n"></span></div>
+      <ul class="checks" id="checks"></ul>
+      <div class="rbar"><i id="ready-bar"></i></div>
+      <p class="fine" style="margin-top:14px">유료 구독은 참가 필수 조건이 아닙니다. 다만 Google 기능은 계정 유형·이용 한도·생성 크레딧에 따라 제한될 수 있어, 그럴 땐 강사가 준비한 예비 자료로 실습을 이어갑니다.</p>
+    </div>
+    <p class="quote rv" style="margin-top:36px;max-width:40ch">“복잡한 준비는 강사가, 영화 같은 창작은 선생님이!”</p>
     <div class="get">
-      <div class="rv"><h3 style="margin-bottom:14px">실습 체험</h3><ul class="list" id="get-list"></ul></div>
+      <div class="rv"><h3 style="margin-bottom:14px">강사가 제공하는 자료</h3><ul class="list" id="get-list"></ul></div>
       <div class="rv">
         <h3 style="margin-bottom:14px">결과물</h3>
         <div class="outs">
-          <div class="card"><span>나만의 Gemini 스킬</span></div>
-          <div class="card"><span>대본·콘티</span></div>
-          <div class="card"><span>교육영상 1편 (30~60초)</span></div>
+          <div class="card"><span>나만의 Gemini 대본 스킬</span></div>
+          <div class="card"><span>원문과 대조한 대본·콘티</span></div>
+          <div class="card"><span>음악·엔딩 표기·검증까지 마친 교육영상 1편 (30~60초)</span></div>
+          <div class="card"><span>검증 기록</span></div>
         </div>
       </div>
-    </div>
-    <div class="ready rv">
-      <div class="row" style="justify-content:space-between"><h3>준비물 체크</h3><span class="small muted" id="ready-n"></span></div>
-      <ul class="checks" id="checks"></ul>
-      <div class="rbar"><i id="ready-bar"></i></div>
     </div>
   </div>
 </section>
 
 <!-- PILLARS -->
-<section class="band dark" id="pillars" aria-labelledby="pillars-h">
+<section class="band" id="pillars" aria-labelledby="pillars-h">
   <div class="wrap">
     <p class="en rv">Four Pillars</p>
     <h2 id="pillars-h" class="rv">네 가지 역량</h2>
@@ -547,7 +615,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 </section>
 
 <!-- FAQ -->
-<section class="band" id="faq" aria-labelledby="faq-h">
+<section class="band dark" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <p class="en rv">FAQ</p><h2 id="faq-h" class="rv">자주 묻는 질문</h2>
     <div class="faq" id="faq-list"></div>
@@ -555,7 +623,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 </section>
 
 <!-- APPLY -->
-<section class="band dark" id="apply" aria-labelledby="apply-h">
+<section class="band" id="apply" aria-labelledby="apply-h">
   <div class="wrap">
     <p class="en rv">Now showing</p>
     <h2 id="apply-h" class="rv">신청 안내</h2>
@@ -630,15 +698,14 @@ const CONFIG = {
       targetAudience:'', useCase:'도서관·자습 협업', message:'AI 결과를 함께 읽고 직접 정리', tools:'', process:'', captionsUrl:'' }
   ],
   resources: [
-    { id:'skill-practice', status:'confirmed', label:'Behance 레퍼런스로 나만의 Gemini 스킬 만들기' },
-    { id:'flow-practice', status:'confirmed', label:'강사 리믹스 Flow 도구로 장면 제작' },
-    { id:'workflow', status:'confirmed', label:'NotebookLM → Gemini → Flow → Vids 워크플로' },
-    { id:'compare', status:'confirmed', label:'학교급별 예시 영상 비교' },
-    { id:'template', status:'planned', label:'대본·콘티 템플릿', url:'' },
-    { id:'behance-list', status:'planned', label:'Behance 레퍼런스 목록', url:'' },
-    { id:'flow-prompts', status:'planned', label:'Flow 프롬프트 예시', url:'' },
-    { id:'checklist', status:'planned', label:'저작권·초상권 체크리스트', url:'' },
-    { id:'slides', status:'planned', label:'강의 자료', url:'' }
+    { id:'guide', status:'confirmed', label:'NotebookLM 분석용 원문 — AI·에듀테크 활용 가이드, 정책·장학자료' },
+    { id:'behance', status:'confirmed', label:'Behance 레퍼런스 모음' },
+    { id:'skill', status:'confirmed', label:'Gemini 대본 스킬 예시·템플릿 (연수생이 직접 제작)' },
+    { id:'flow', status:'confirmed', label:'강사 제작 Flow 리믹스 도구 활용 안내' },
+    { id:'verify', status:'confirmed', label:'Gemini 영상 검증 스킬 (강사 제공)' },
+    { id:'checklist', status:'confirmed', label:'원문 대조 체크리스트·검증 기록 양식' },
+    { id:'ending', status:'confirmed', label:'출처 표기 예시, 서울특별시교육청 로고·AI 생성 영상 스티커' },
+    { id:'spare', status:'confirmed', label:'편집 연습용 예비 영상·음원' }
   ]
 };
 
@@ -649,35 +716,38 @@ const STYLE_NOTES = {
 };
 
 const STEPS = [
-  { tool:'NotebookLM', ch:'1차시', desc:'자료 분석 → 슬라이드', i:'정책·장학자료', o:'슬라이드' },
-  { tool:'Behance + Gemini', ch:'1차시', own:true, desc:'레퍼런스 분석 → 나만의 스킬 제작', i:'Behance 레퍼런스', o:'나만의 스킬' },
-  { tool:'내 스킬로 대본', ch:'1차시', own:true, desc:'내 스킬로 대본·콘티 완성', i:'슬라이드 + 스킬', o:'대본·콘티' },
-  { tool:'Flow 리믹스 도구', ch:'2차시', own:true, desc:'씬 구성 → 음악 없는 영상 완성', i:'대본·콘티', o:'음악 없는 영상' },
-  { tool:'Google Vids', ch:'3차시', desc:'AI 배경음악 넣고 최종 완성', i:'음악 없는 영상', o:'최종 영상 1편' }
+  { tool:'NotebookLM', t:'읽고 시각화', ch:'1차시', desc:'가이드 원문을 분석해 출처·핵심 근거를 뽑고 슬라이드로 만듭니다.', i:'AI·에듀테크 활용 가이드', o:'슬라이드 · 핵심 근거' },
+  { tool:'Behance', t:'전문가의 눈으로 보기', ch:'1차시', desc:'영화·애니메이션 레퍼런스에서 구도·스타일·장면 전개를 분석합니다.', i:'영상 레퍼런스', o:'연출 분석' },
+  { tool:'Gemini', t:'나만의 AI 대본 작가', ch:'1차시', own:true, desc:'레퍼런스와 슬라이드로 개인 스킬을 만들고, 대본·콘티를 쓴 뒤 원문과 1차 대조합니다.', i:'레퍼런스 + 슬라이드', o:'개인 스킬 · 대본·콘티' },
+  { tool:'Flow 리믹스 도구', t:'영화 만들기', ch:'2차시', own:true, desc:'씬별 한국어 대사·캐릭터·장면 연결로 음악만 빠진 영상을 만듭니다.', i:'대본·콘티', o:'음악 없는 영상' },
+  { tool:'Google Vids', t:'사운드와 엔딩', ch:'3차시', desc:'AI 배경음악을 넣고, 마지막 화면에 출처·교육청 로고·AI 생성 영상 안내를 넣습니다.', i:'음악 없는 영상', o:'음악·엔딩 완성 영상' },
+  { tool:'Gemini 검증 스킬 + 교사', t:'근거로 검토하기', ch:'3차시', desc:'영상의 대사·자막·장면을 원문과 2차 대조하고, 교사가 최종 점검해 공유합니다.', i:'완성 영상 + 가이드 원문', o:'최종 영상 · 검증 기록' }
 ];
 
 const CHAPTERS = [
-  { n:'Chapter 01', title:'자료가 이야기로', focus:'', start:0,
-    steps:[['NotebookLM 슬라이드',15],['Behance 레퍼런스',10],['Gemini 스킬 제작',15],['대본·콘티',10]], exact:true,
-    out:'나만의 스킬 · 대본·콘티' },
-  { n:'Chapter 02', title:'이야기가 영화로', focus:'', start:50,
-    steps:[['씬 나누기',10],['스타일·캐릭터 설정',10],['장면 생성',18],['장면 연결',12]],
-    out:'음악 없는 영상 1편' },
-  { n:'Chapter 03', title:'영화에 감정을 더하다', focus:'', start:100,
-    steps:[['Vids로 가져오기',8],['AI 배경음악 만들기',17],['음량·타이밍 조정',15],['점검·공유',10]],
-    out:'최종 교육영상 1편 (30~60초)' }
+  { n:'Chapter 01', title:'문서에서 나만의 AI 대본 작가까지', start:0,
+    steps:[['NotebookLM 원문·근거 분석',7],['학교급 맞춤 슬라이드',8],['Behance 레퍼런스 분석',10],['Gemini 스킬 만들기',15],['대본·콘티 + 원문 대조',10]],
+    out:'슬라이드 · 개인 Gemini 스킬 · 원문 대조 대본·콘티' },
+  { n:'Chapter 02', title:'스토리보드를 영화로', start:50,
+    steps:[['대본·콘티 불러오기',5],['Flow 리믹스 도구 시연',10],['스타일·캐릭터·음성 설정',10],['씬별 생성·연결·수정',20],['영상 확인·저장',5]],
+    out:'음악만 없는 완성형 영상 1편' },
+  { n:'Chapter 03', title:'AI 음악, 엔딩 표기, 근거 검증으로 완성', start:100,
+    steps:[['Vids로 가져오기',5],['AI 배경음악·음량 조정',15],['엔딩: 출처·로고·AI 생성 안내',10],['검증 스킬로 원문 대조',15],['최종 확인·공유',5]],
+    out:'음악·엔딩 표기·검증까지 마친 30~60초 영상 1편 + 검증 기록' }
 ];
 
 const FAQ = [
   ['초보도 가능한가요?','네. 단계별로 따라 하는 실습입니다.'],
-  ['Gemini 스킬을 직접 만드나요?','네. 레퍼런스로 나만의 대본 스킬을 만들어 씁니다.'],
-  ['준비물은요?','노트북, 이어폰, Google 계정.'],
-  ['무엇을 완성하나요?','AI 음악을 더한 30~60초 교육영상 1편.'],
-  ['이용 조건이 있나요?','계정·요금제에 따라 기능이 달라 사전에 안내합니다.'],
+  ['무엇을 준비해야 하나요?','개인 노트북과 Google 계정만 준비하면 됩니다. 이어폰은 선택이며, 실습 자료와 제작 템플릿은 강사가 제공합니다.'],
+  ['유료 AI 서비스에 가입해야 하나요?','유료 구독은 참가 필수 조건이 아닙니다. 다만 생성 기능은 계정과 이용 한도에 따라 제한될 수 있어, 강사가 준비한 예비 결과물로 실습을 이어갈 수 있게 구성합니다.'],
+  ['Gemini 스킬을 직접 만드나요?','네. Behance 레퍼런스로 나만의 대본 스킬을 만들어 씁니다. 검증용 스킬은 강사가 따로 제공합니다.'],
+  ['만든 영상이 원문 가이드와 맞는지 어떻게 확인하나요?','1차시엔 대본과 원문을, 3차시엔 영상과 원문을 대조합니다. 검증 스킬이 근거와 수정 후보를 보여 주고, 교사가 최종 확인합니다.'],
+  ['출처와 AI 생성 사실은 어떻게 표시하나요?','3차시 Google Vids에서 음악을 넣은 뒤, 마지막 화면에 출처·서울특별시교육청 로고·AI 생성 영상 안내를 넣는 방법을 연습합니다.'],
+  ['무엇을 완성하나요?','음악·엔딩 표기·원문 검증까지 마친 30~60초 교육영상 1편.'],
   ['일정·신청은요?','확정되면 이 페이지에 공개합니다.']
 ];
 
-const READY = ['노트북','이어폰','Google 계정','도구 사용 권한'];
+const READY = ['개인 노트북','Google 계정','이어폰 (선택)'], READY_REQ = 2;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
@@ -813,13 +883,13 @@ $('switch').addEventListener('pointerenter', () => { clearInterval(swTimer); swT
 /* ---------- process ---------- */
 const fr = $('frames');
 fr.innerHTML = STEPS.map((s, i) => `<button type="button" class="frame" role="tab" id="tab${i}" data-i="${i}" aria-selected="false">
-  <span class="no">Scene ${i+1}</span><b>${esc(s.tool)}</b><span class="tag${s.own ? ' gold' : ''}">${s.ch}${s.own ? ' · 이 연수만의 실습' : ''}</span></button>`).join('');
+  <span class="no">Scene ${i+1}</span><b>${esc(s.tool)}</b><span class="small muted">${esc(s.t)}</span><span class="tag${s.own ? ' gold' : ''}">${s.ch}${s.own ? ' · 이 연수만의 실습' : ''}</span></button>`).join('');
 let cur = 0, auto = null;
 function showStep(i, scroll){
   cur = (i + STEPS.length) % STEPS.length; const s = STEPS[cur];
   fr.querySelectorAll('.frame').forEach((f, k) => { f.setAttribute('aria-selected', k === cur); f.tabIndex = k === cur ? 0 : -1; });
   if (scroll) { const f = fr.children[cur]; fr.scrollTo({ left: f.offsetLeft - 12, behavior: reduce ? 'auto' : 'smooth' }); }
-  $('detail').innerHTML = `<div><p class="en" style="margin-bottom:6px">Scene ${cur+1} · ${s.ch}</p><h3 style="font-size:24px;font-weight:900;margin-bottom:10px">${esc(s.tool)}</h3><p class="muted">${esc(s.desc)}</p>
+  $('detail').innerHTML = `<div><p class="en" style="margin-bottom:6px">Scene ${cur+1} · ${s.ch}</p><h3 style="font-size:24px;font-weight:900;margin-bottom:10px">${esc(s.tool)} — ${esc(s.t)}</h3><p class="muted">${esc(s.desc)}</p>
     </div>
     <div class="io"><div><b>입력</b>${esc(s.i)}</div><span aria-hidden="true">→</span><div><b>결과</b>${esc(s.o)}</div></div>`;
 }
@@ -842,7 +912,7 @@ document.querySelectorAll('[data-step]').forEach(a => a.addEventListener('click'
 $('chapters').innerHTML = CHAPTERS.map((c, i) => `<article class="ch rv" id="ch${i}">
   <div class="ch-top"><p class="en">${c.n}</p><span class="min">50분</span></div>
   <h3>${c.title}</h3>
-  <ol class="steps">${c.steps.map(s => `<li><span>${s[0]}</span><span>${c.exact ? s[1] + '분' : '약 ' + s[1] + '분'}</span></li>`).join('')}</ol>
+  <ol class="steps">${c.steps.map(s => `<li><span>${s[0]}</span><span>${s[1]}분</span></li>`).join('')}</ol>
   <div class="outp"><b>산출물 → ${i < 2 ? '다음 차시의 입력값' : '학교 현장으로'}</b>${c.out}</div>
   ${i < 2 ? '<span class="hand" aria-hidden="true">→</span>' : ''}
 </article>`).join('');
@@ -871,12 +941,13 @@ $('get-list').innerHTML = res.map(r => {
   const u = safeUrl(r.url), link = u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">자료 보기</a>` : '';
   return r.status === 'confirmed' ? `<li><span>${esc(r.label)}${link}</span></li>` : `<li class="plan"><span>${esc(r.label)} <span class="tag" style="margin-left:4px">준비 중</span>${link}</span></li>`;
 }).join('');
-const done = store.get('ready', []);
+const done = store.get('ready2', []);
 $('checks').innerHTML = READY.map((r, i) => `<li><label><input type="checkbox" data-r="${i}" ${done.includes(i) ? 'checked' : ''}><span>${r}</span></label></li>`).join('');
 function renderReady(){
   const on = [...$('checks').querySelectorAll('input:checked')].map(c => +c.dataset.r);
-  $('ready-n').textContent = on.length === READY.length ? '준비 완료!' : `${on.length} / ${READY.length}`;
-  $('ready-bar').style.width = (on.length / READY.length * 100) + '%'; store.set('ready', on);
+  const req = on.filter(i => i < READY_REQ).length;
+  $('ready-n').textContent = req === READY_REQ ? '준비 완료!' : `필수 ${req} / ${READY_REQ}`;
+  $('ready-bar').style.width = (req / READY_REQ * 100) + '%'; store.set('ready2', on);
 }
 $('checks').addEventListener('change', renderReady); renderReady();
 
@@ -939,7 +1010,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     mx = e.clientX; my = e.clientY; ring.classList.add('on');
     torch.style.setProperty('--x', mx + 'px'); torch.style.setProperty('--y', my + 'px');
-    const g = e.target.closest && e.target.closest('.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li');
+    const g = e.target.closest && e.target.closest('.film,.frame,.ch,.tool,.card,.panel,.booth,.scrub,.ready,.detail,.faq details,.sw-info,.feat li,.fc-card,.ending');
     if (g) { const r = g.getBoundingClientRect(); g.style.setProperty('--x', (e.clientX - r.left) + 'px'); g.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
   }, { passive: true });
   document.addEventListener('pointerleave', () => ring.classList.remove('on'));
