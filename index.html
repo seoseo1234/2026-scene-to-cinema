@@ -15,7 +15,8 @@
 <meta name="theme-color" content="#14201D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <script>
 /* 첫 방문이면 전원 화면을 먼저 보여 줍니다. 특정 섹션 링크(#apply 등)로 들어오거나 같은 창에서 새로고침하면 건너뜁니다. */
 (function(){
@@ -29,7 +30,7 @@
 IDEA: 영화 제작 콘솔. 줄에 매달린 슬레이트를 딱 치면 전원이 들어오고, 장비 패널의 셔터가 하나씩 열린다.
 LAYOUT: 왼쪽 주황 본체(모니터·스타일 스위치·이동 버튼)는 고정, 오른쪽에 섹션별 장비 모듈이 쌓인다. 모바일은 한 줄.
 COLOUR: 칠판색 바탕, 토마토색 본체, 차시별 노랑·민트·하늘, 종이색 글자.
-TYPE: Do Hyeon(장비 명판·제목·숫자) + Gothic A1(본문).
+TYPE: Jua(장비 명판·제목·숫자) + Pretendard(본문).
 */
 :root{color-scheme:dark;
   --bg:#14201D;--panel:#24342F;--well:#1A2723;--raise:#32463F;--edge:#0D1614;
@@ -37,7 +38,7 @@ TYPE: Do Hyeon(장비 명판·제목·숫자) + Gothic A1(본문).
   --body:#C93B23;--body-d:#A32C18;--body-dd:#7E1F10;
   --c1:#F3B63F;--c1d:#B07B14;--c2:#62C6A8;--c2d:#2F8169;--c3:#7DB6EE;--c3d:#3F76AB;
   --bad:#F08A78;--paper:#F6EDD9;--dark:#14201D;
-  --disp:"Do Hyeon","Gothic A1",sans-serif;--sans:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --disp:"Jua","Pretendard Variable",sans-serif;--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --gap:14px;--spring:cubic-bezier(.3,1.5,.5,1);--slide:cubic-bezier(.7,0,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -91,12 +92,19 @@ h3{font-size:18px;font-weight:800;line-height:1.35;text-wrap:balance}
 .js .doors{display:block;position:absolute;inset:0;z-index:6;border:0;background:none;padding:0;width:100%;overflow:hidden;border-radius:12px}
 .doors i{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(45deg,#2b3d37 0 6px,#273833 6px 12px);transition:transform .75s var(--slide)}
 .doors i:first-child{left:0;box-shadow:inset -2px 0 0 #1a2723}.doors i:nth-child(2){right:0;box-shadow:inset 2px 0 0 #33473f}
-.doors b{position:absolute;left:50%;top:min(50%,200px);width:60px;height:60px;margin:-30px;border-radius:50%;background:var(--well);color:var(--c1);display:grid;place-items:center;box-shadow:0 4px 0 var(--edge);transition:transform .25s,opacity .2s .1s}
+.js [data-door]:not(.open){max-height:380px}.js [data-door]:not(.open)>:not(.doors){opacity:0}
+.doors{cursor:pointer}
+.doors:hover i:first-child{transform:translateX(-7px)}.doors:hover i:nth-child(2){transform:translateX(7px)}
+.doors>span{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;padding:20px;text-align:center;transition:opacity .2s}
+.doors em{font:400 clamp(22px,2.3vw,29px)/1.2 var(--disp);margin-top:16px;padding:6px 18px 4px;border-radius:7px;background:var(--well);text-wrap:balance}
+.doors small{font-size:14px;font-weight:700;padding:3px 12px 2px;border-radius:5px;background:var(--well);color:var(--c1)}
+.open>.doors>span{opacity:0}
+.doors b{width:60px;height:60px;border-radius:50%;background:var(--well);color:var(--c1);display:grid;place-items:center;box-shadow:0 4px 0 var(--edge);transition:transform .25s,opacity .2s .1s}
 .doors svg{width:22px;height:22px}
 .doors svg .sh{transition:transform .2s;transform-origin:17px 11px}
 .open>.doors{pointer-events:none}
 .open>.doors i:first-child{transform:translateX(-101%)}.open>.doors i:nth-child(2){transform:translateX(101%)}
-.open>.doors b{transform:scale(.4);opacity:0}
+.open>.doors b{transform:scale(.4)}
 
 /* ---- 콘솔 배치 ---- */
 .console{max-width:1320px;margin:0 auto;padding:20px;display:grid;grid-template-columns:348px minmax(0,1fr);gap:var(--gap);align-items:start}
@@ -114,8 +122,6 @@ h3{font-size:18px;font-weight:800;line-height:1.35;text-wrap:balance}
 .unit .glass{aspect-ratio:16/9}
 .unit .glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .unit .glass img.on{opacity:1}
-.unit .glass.zap::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,#dfe9e4 0 2px,#51675f 2px 5px);animation:zap .22s steps(3) both}
-@keyframes zap{from{opacity:.95;transform:translateY(-6%)}to{opacity:0;transform:translateY(6%)}}
 .tube{display:grid;gap:8px;background:var(--body-d);border-radius:9px;padding:9px}
 .tog{display:flex;align-items:center;gap:13px;width:100%;min-height:45px;padding:0 13px 0 10px;border:0;border-radius:6px;background:var(--body);text-align:left;font-weight:800;font-size:15px;transition:background .2s;--off:#e89a89}
 .tog:hover{background:#d4452c}
@@ -144,8 +150,8 @@ h3{font-size:18px;font-weight:800;line-height:1.35;text-wrap:balance}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .counts{display:grid;gap:var(--gap)}
 .count{display:flex;align-items:center;gap:16px;padding:12px 18px}
-.count b{flex:none;width:76px;height:62px;display:grid;place-items:center;padding-top:4px;border-radius:8px;font:400 40px/1 var(--disp);background:var(--t);color:var(--dark);box-shadow:0 5px 0 var(--td);position:relative}
-.count b::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,0,0,.22)}
+.count .tok{flex:none;width:76px;height:62px;display:grid;place-items:center;padding-top:4px;border-radius:8px;font:400 40px/1 var(--disp);background:var(--t);color:var(--dark);box-shadow:0 5px 0 var(--td);position:relative}
+.count .tok::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,0,0,.22)}
 .count span{font-weight:800}
 
 /* ---- 예시 작품 ---- */
@@ -215,33 +221,21 @@ input[type=range]::-moz-range-thumb{width:54px;height:36px;border-radius:6px;bor
 
 /* ---- 도구 / 검증 ---- */
 .tool{display:flex;flex-direction:column;gap:12px}
-.cart{background:var(--t);color:var(--dark);border-radius:8px;padding:20px 20px 18px}
+.cart{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:190px;background:var(--t);color:var(--dark);border-radius:8px;padding:20px 20px 18px}
 .cart small{font-size:14px;font-weight:800}
 .cart h3{font:400 clamp(25px,2.4vw,31px)/1.15 var(--disp);margin:3px 0 8px}
 .cart p{font-weight:700;font-size:15px}
-.feat{display:grid;gap:8px;flex:1}
-.feat li{display:flex;align-items:center;gap:12px;background:var(--well);border-radius:6px;padding:12px 16px;font-weight:700}
-.feat .lamp{--l:var(--t)}
-.tool .fine{padding:0 6px 4px}
 .lead{padding:18px 8px 6px;font-size:17px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.three .well{padding:22px 20px}
-.three h3{margin-bottom:6px}
-.three p{color:var(--muted);font-size:15px}
-.judge{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:12px}
-.lines{display:grid;gap:8px;align-content:start;margin-top:14px}
-.line{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 10px;text-align:left;border:0;border-radius:7px;background:var(--panel);padding:13px 16px;font-weight:700;width:100%}
-.line time{font:400 20px/1.3 var(--disp);color:var(--c1)}
-.line[aria-pressed=true]{background:#0C1311;box-shadow:inset 0 0 0 2px var(--c1)}
-.lamps{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;text-align:center;font-size:14px;font-weight:800}
-.lamps li{display:grid;justify-items:center;gap:9px;color:var(--muted);transition:color .2s}
-.lamps i{width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--l) 24%,#1a2723);box-shadow:0 0 0 6px #111b18;transition:background .15s,box-shadow .2s}
-.lamps .on{color:var(--ink)}.lamps .on i{background:var(--l);box-shadow:0 0 0 6px #111b18,0 0 34px color-mix(in srgb,var(--l) 70%,transparent)}
-.verdict{margin-top:16px;text-align:center;font-weight:800;min-height:1.6em}
+.judge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.check{display:grid;justify-items:center;align-content:start;gap:14px;border:0;border-radius:8px;background:var(--well);padding:30px 20px 28px;text-align:center;cursor:pointer;color:var(--ink);transition:transform .1s,background-color .15s}
+.check i{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--l);color:var(--dark);box-shadow:0 0 0 7px #111b18,0 0 34px color-mix(in srgb,var(--l) 45%,transparent)}
+.check svg{width:46px;height:46px}
+.check b{font:400 30px/1.1 var(--disp);color:var(--l);margin-top:4px}
+.check span{font-weight:600;font-size:18px;line-height:1.45;text-wrap:balance}
+.check.hit i{animation:stamp .42s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes stamp{from{transform:scale(1.7) rotate(-18deg);opacity:0}}
 .ending{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px}
-.ending ul{margin-top:12px;display:grid;gap:9px}
-.ending li{padding-left:18px;position:relative;font-size:15px}
-.ending li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--c1)}
+.ending .well{display:flex;flex-direction:column;justify-content:center;gap:8px}
 .ending img{display:block;width:100%;height:auto}
 .ending .glass{padding:clamp(22px,4vw,46px) clamp(14px,2.5vw,30px);background:#0f1916}
 .ending figcaption{padding:12px 6px 4px}
@@ -258,9 +252,8 @@ input[type=range]::-moz-range-thumb{width:54px;height:36px;border-radius:6px;bor
 .gauge .g i{display:block;height:100%;width:100%;background:var(--c2);transform-origin:left;transform:scaleX(0);transition:transform .5s var(--slide)}
 .gauge b{font:400 21px/1 var(--disp);padding-top:3px}
 .pad-t{padding:14px 8px 4px}
-.goods{display:grid;gap:7px;margin-top:12px}
-.goods li{display:flex;gap:12px;background:var(--well);border-radius:6px;padding:12px 15px;font-size:15px;font-weight:700;line-height:1.5}
-.goods .lamp{margin-top:6px}
+.goods{display:grid;gap:10px;margin-top:12px;flex:1}
+.goods li{display:flex;align-items:center;min-height:60px;gap:12px;background:var(--well);border-radius:6px;padding:12px 15px;font-size:15px;font-weight:700;line-height:1.5}
 .goods a{color:var(--c1)}
 .fill{display:flex;flex-direction:column}.reel{display:grid;gap:10px;margin-top:12px;flex:1}
 .reel li{background:var(--paper);color:var(--dark);border-radius:5px;padding:17px 38px;font-weight:800;font-size:16px;line-height:1.4;min-height:76px;display:flex;align-items:center;position:relative}
@@ -358,6 +351,77 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
 @keyframes yank{20%{translate:0 22px}100%{translate:0 -115vh}}
 .clap#boot{opacity:0;pointer-events:none}
 
+/* ---- 손맛: 마우스를 올리면 끝까지 눌리고, 떼면 올라옴 ---- */
+.key,.knob,.nav a,.power{position:relative}
+.key{box-shadow:0 7px 0 var(--kd,var(--c2d))}
+.knob,.pad i,.dial i,.doors b{--ring:6px;box-shadow:0 7px 0 var(--kd,var(--edge)),0 0 0 var(--ring) rgba(0,0,0,.18)}
+.dial i{--kd:var(--td)}.doors b{--kd:var(--edge)}
+.key,.knob,.pad i,.dial i,.doors b,.nav a,.power,.tok{transition:transform .1s,box-shadow .1s,filter .15s,background-color .15s,color .15s}
+.tok{border:0;cursor:pointer;color:inherit}
+.key:active,.key.down{transform:translateY(7px);box-shadow:none}
+.knob:active,.pad:active i,.dial:active i,.pad[aria-selected=true] i{transform:translateY(7px);box-shadow:0 -7px 0 var(--ring) rgba(0,0,0,.18)}
+.pad[aria-selected=true] i{box-shadow:0 -7px 0 var(--ring) rgba(0,0,0,.18),0 0 28px color-mix(in srgb,var(--t) 50%,transparent)}
+.nav a{box-shadow:0 5px 0 var(--body-dd)}.nav ul{gap:9px 7px}
+.nav a:active,.nav a.cur{transform:translateY(5px);box-shadow:none}
+.count .tok:active{transform:translateY(5px);box-shadow:none}
+@media (hover:hover){
+  /* 눌린 만큼 위쪽 판정 영역을 늘려 가장자리에서 떨리지 않게 함 */
+  .key:hover::before,.knob:hover::before,.nav a:hover::after,.power:hover::before,.tok:hover::before{content:"";position:absolute;left:0;right:0;top:-12px;bottom:0}
+  .key:hover{transform:translateY(7px);box-shadow:none}
+  .knob:hover,.pad:hover i,.dial:hover i{transform:translateY(7px);box-shadow:0 -7px 0 var(--ring) rgba(0,0,0,.18)}
+  .doors:hover b{transform:translateY(7px);box-shadow:0 -7px 0 var(--ring) rgba(0,0,0,.18);color:#fff}
+  .nav a:hover{transform:translateY(5px);box-shadow:none}
+  .count .tok:hover{transform:translateY(5px);box-shadow:none}
+  .power:hover{transform:translateY(9px);box-shadow:0 -9px 0 12px var(--body-dd)}
+  .key:active,.knob:active,.pad:active i,.dial:active i,.nav a:active,.power:active,.tok:active{filter:brightness(.86)}
+  .lever:hover span{transform:translate(var(--dx,0),4px);box-shadow:none}
+  .tog[aria-pressed=false]:hover .sw::after,label:hover input:not(:checked)+.sw::after{transform:translateX(5px)}
+  .steps button,.faq summary{transition:transform .1s,background-color .15s}
+  .check:hover,.steps button:hover,.faq summary:hover{transform:translateY(3px)}
+  .reel li{transition:transform .3s cubic-bezier(.175,.885,.32,1.275)}.reel li:hover{transform:translateX(10px)}
+  .mod{transition:background-color .2s,box-shadow .2s}
+  .mod:hover{background-color:#2b3e37;box-shadow:0 5px 0 var(--edge),inset 0 0 0 1px rgba(246,237,217,.34)}
+  .doors>span small{display:none}
+  .js .doors u{display:flex}
+}
+/* 셔터 안내 칩: 올리면 옆으로 펼쳐짐 */
+.doors u{position:absolute;right:14px;top:14px;display:none;align-items:center;justify-content:flex-end;width:34px;height:34px;overflow:hidden;border-radius:6px;background:var(--well);color:var(--muted);text-decoration:none;font-weight:800;font-size:14px;white-space:nowrap;transition:width .2s,color .2s,opacity .2s}
+.doors u::after{content:"i";flex:none;width:18px;height:18px;margin:0 8px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;font:800 12px/19px var(--sans);text-align:center}
+.doors:hover u{width:126px;color:var(--ink)}
+.open>.doors u{opacity:0}
+.doors svg .sh{transition:transform .18s;transform-origin:16px 11px}
+.doors:hover .sh{transform:translateY(-2px)}.open>.doors .sh{transform:translateY(-2px) rotate(28deg)}
+/* 슬레이트 로고 */
+.unit-top .stk{transform-origin:3px 10px;transition:transform .16s cubic-bezier(.175,.885,.32,1.275)}
+.unit-top:hover .stk{transform:rotate(-17deg)}.unit-top.snap .stk{transform:rotate(0)}
+/* 움직이는 경고띠 */
+.lever.hazard,footer .hazard{background-size:25.456px 100%;animation:belt 1.1s linear infinite paused}
+.lever:hover,.lever.drag,footer .hazard{animation-play-state:running}
+footer .hazard{animation-duration:3s}
+@keyframes belt{to{background-position-x:25.456px}}
+/* 모니터: 색 물결과 함께 다음 장면이 퍼지고, 필름 입자가 흐름 */
+.unit .glass img.was{opacity:1}
+.unit .glass img.on{z-index:1;animation:iris .55s cubic-bezier(.3,.7,.3,1) both}
+@keyframes iris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(80% at 50% 50%)}}
+.wave{position:absolute;z-index:2;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:5px solid var(--w);pointer-events:none;animation:wave .75s cubic-bezier(.2,.6,.3,1) both}
+.wave+.wave{animation-delay:.09s}
+@keyframes wave{from{transform:scale(0);opacity:1}70%{opacity:1}to{transform:scale(10);opacity:0}}
+.grain::before{content:"";position:absolute;z-index:3;inset:-60%;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .8s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-7%,5%)}33%{transform:translate(6%,-8%)}50%{transform:translate(-4%,-6%)}67%{transform:translate(8%,4%)}83%{transform:translate(-8%,-3%)}}
+.glass::after{z-index:4;left:-22%;right:-22%;transform:translateX(var(--gx,0));transition:transform .25s ease-out}
+/* 나사: 돌려 볼 수 있음 */
+.title.sc::before{display:none}
+.scr{position:absolute;width:22px;height:22px;border:0;padding:0;border-radius:50%;color:#1a2723;background:linear-gradient(currentColor 0 0) center/10px 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.500px 10px no-repeat,#4a6259;transition:transform .3s cubic-bezier(.175,.885,.32,1.275),background-color .2s;transform:scale(.72) rotate(var(--r,0deg))}
+.scr:hover{background-color:var(--ink);transform:scale(1.1) rotate(var(--r,0deg))}
+.scr.t{background-color:var(--c1)}
+.scr:nth-of-type(1){left:8px;top:8px}.scr:nth-of-type(2){right:8px;top:8px}.scr:nth-of-type(3){left:8px;bottom:8px}.scr:nth-of-type(4){right:8px;bottom:8px}
+.bit{position:fixed;z-index:60;width:12px;height:16px;border-radius:2px;pointer-events:none}
+/* 창 열림, 닫기 버튼 회전 */
+dialog[open]{animation:pop .42s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes pop{from{transform:scale(.82) translateY(30px);opacity:0}}
+.dlg-head .knob{--ring:0px}
+@media (hover:hover){.dlg-head .knob:hover{transform:translateY(5px) rotate(90deg);box-shadow:none}}
+
 @media (max-height:800px) and (min-width:961px){
   .console{padding-top:12px}.unit{top:12px;gap:8px;padding-bottom:9px}
   .notes{display:none}.tog{min-height:38px}.tube{gap:6px;padding:7px}.unit-top{padding-block:7px 6px}.lever{height:50px}.lever::after{line-height:50px}
@@ -374,7 +438,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
   .ch.s2{grid-column:span 6}.ch header{min-height:0}
   .pads{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dials{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .judge,.ending{grid-template-columns:minmax(0,1fr)}.lamps{grid-template-columns:repeat(4,1fr)}
+  .ending{grid-template-columns:minmax(0,1fr)}
   .s4.wide,.counts{grid-column:span 6}.counts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .count{flex-direction:column;text-align:center;gap:12px}
   #apply .s3{grid-column:span 6}
@@ -393,22 +457,22 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
   .title{padding:28px 20px 30px}.title h1{font-size:clamp(37px,11.2vw,52px)}
   .ctas .key{flex:1 1 100%}
   .plate{padding:12px 15px;min-height:56px}
-  .count{padding:16px 8px}.count b{width:64px;height:54px;font-size:32px}.count span{font-size:14px;line-height:1.35}
-  .viewer .glass,.time,.three{grid-template-columns:minmax(0,1fr)}
+  .count{padding:16px 8px}.count .tok{width:64px;height:54px;font-size:32px}.count span{font-size:14px;line-height:1.35}
+  .viewer .glass,.time{grid-template-columns:minmax(0,1fr)}
   .viewer .glass{padding:20px 18px;gap:18px;min-height:344px;align-content:start}
   .led{flex-direction:row;align-items:baseline;gap:10px;justify-content:flex-start}.led b{font-size:58px}
   .mixer{padding:16px}.leds{gap:2px}
   .bigsw{gap:8px}.bigsw label{font-size:14px;line-height:1.35}.bigsw .sw{width:74px;height:42px}.bigsw .sw::after{left:6px;top:6px;width:30px;height:30px}.bigsw input:checked+.sw::after{transform:translateX(32px)}
   .dial{padding:22px 8px 18px}
   .feed{margin-inline:10px}.ticket{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
-  .lamps{gap:12px 4px;font-size:13px}.lamps i{width:40px;height:40px}
+  .judge{gap:8px}.check{padding:22px 10px 20px;gap:11px}.check i{width:62px;height:62px}.check svg{width:34px;height:34px}.check b{font-size:24px}.check span{font-size:16px}
   .apply .glass{padding:26px 20px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
-  .js .doors{display:none}.js .mod:not(.open) .ticket{transform:none}
+  .js .mod:not(.open) .ticket{transform:none}
 }
-@media print{.doors,#boot,.corner{display:none!important}.js .mod:not(.open) .ticket{transform:none}.unit{position:static}}
+@media print{.js [data-door]:not(.open){max-height:none}.js [data-door]:not(.open)>:not(.doors){opacity:1}.doors,#boot,.corner{display:none!important}.js .mod:not(.open) .ticket{transform:none}.unit{position:static}}
 </style>
 </head>
 <body>
@@ -418,6 +482,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
   <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24"><path fill="currentColor" d="M21 7.500a5.500 5.500 0 0 1-7.400 5.200l-6.800 6.900a2.100 2.100 0 0 1-3-3l6.900-6.800A5.500 5.500 0 0 1 17 3l-3 3 .6 3.400 3.400.6 3-3z"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.500 5.500 5.500L20 6.500"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5h16v11H4zM1.500 18h21v1.500a1 1 0 0 1-1 1h-19a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.500 7 .8-5.200 4.800L18.200 21 12 17.500 5.800 21l1.400-6.900L2 9.300l7-.8z"/></symbol>
@@ -432,7 +497,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
     <div class="cord"></div>
     <div class="stick"></div>
     <div class="slate">
-      <div class="crt"><div class="glass"><p>상상을 장면으로,<br>장면을 영화로</p><p>3차시 150분, 교육영상 1편을 완성하는 교원 연수</p></div></div>
+      <div class="crt"><div class="glass grain"><p>상상을 장면으로,<br>장면을 영화로</p><p>3차시 150분, 교육영상 1편을 완성하는 교원 연수</p></div></div>
       <button type="button" class="power" id="power" aria-label="전원을 켜고 시작하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.500 6.500a8 8 0 1 0 11 0"/></svg></button>
       <span class="bubble" aria-hidden="true">눌러서 시작</span>
     </div>
@@ -443,8 +508,8 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
 <div class="console" id="top">
   <!-- 왼쪽 본체 -->
   <aside class="unit" aria-label="조작 패널">
-    <a class="unit-top" href="#top"><svg aria-hidden="true"><use href="#i-clap"/></svg><b>Cinema Class</b><span class="grille"></span></a>
-    <button type="button" class="crt" id="screen"><span class="glass" id="glass" style="display:block"></span></button>
+    <a class="unit-top" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path fill="currentColor" d="M3 11h18v8.500A1.500 1.500 0 0 1 19.500 21h-15A1.500 1.500 0 0 1 3 19.500z"/><g class="stk"><path fill="currentColor" d="M2.400 7.200 19.700 2.600l.9 3.300L3.300 10.500z"/><path d="m7.200 5.900 2 3M11.600 4.700l2 3M16 3.600l2 3" stroke="#C93B23" stroke-width="1.700"/></g></svg><b>Cinema Class</b><span class="grille"></span></a>
+    <button type="button" class="crt" id="screen"><span class="glass grain" id="glass" style="display:block"></span></button>
     <div class="tube" role="group" aria-label="같은 장면, 세 가지 스타일" id="sw-chips"></div>
     <dl class="notes" id="sw-dl" aria-live="polite"></dl>
     <nav class="nav" aria-label="섹션 이동"><ul id="navlist">
@@ -458,15 +523,16 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
   <main>
     <header class="rack">
       <div class="mod s4 wide" style="padding:12px;display:grid"><div class="well sc title">
+        <button type="button" class="scr" tabindex="-1" aria-hidden="true"></button><button type="button" class="scr" tabindex="-1" aria-hidden="true"></button><button type="button" class="scr" tabindex="-1" aria-hidden="true"></button><button type="button" class="scr" tabindex="-1" aria-hidden="true"></button>
         <h1><span>상상을 장면으로,</span><span>장면을 영화로</span></h1>
         <p class="sub">AI 스킬 제작부터 시네마틱 영상·음악 완성까지</p>
         <p class="sub2">교육자료를 영화처럼! 나만의 Gemini 스킬로 대본을, Flow 리믹스 도구로 장면을, Vids로 음악과 출처까지.</p>
         <div class="ctas"><a class="key y" href="#films">예시 작품 감상하기</a><a class="key g" href="#journey">150분 여정 보기</a></div>
       </div></div>
       <ul class="s2 counts" aria-label="연수 개요">
-        <li class="mod count" style="--t:var(--c1);--td:var(--c1d)"><b data-n="3">3</b><span>차시</span></li>
-        <li class="mod count" style="--t:var(--c2);--td:var(--c2d)"><b data-n="150">150</b><span>분</span></li>
-        <li class="mod count" style="--t:var(--c3);--td:var(--c3d)"><b data-n="1">1</b><span>편의 교육영상 완성</span></li>
+        <li class="mod count" style="--t:var(--c1);--td:var(--c1d)"><button type="button" class="tok" data-n="3" data-w="1">3</button><span>차시</span></li>
+        <li class="mod count" style="--t:var(--c2);--td:var(--c2d)"><button type="button" class="tok" data-n="150" data-w="2">150</button><span>분</span></li>
+        <li class="mod count" style="--t:var(--c3);--td:var(--c3d)"><button type="button" class="tok" data-n="1" data-w="3">1</button><span>편의 교육영상 완성</span></li>
       </ul>
     </header>
 
@@ -481,7 +547,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
       <div class="mod s6" data-door>
         <div class="plate"><svg aria-hidden="true"><use href="#i-flow"/></svg><h2 id="process-h">문서가 영화가 되기까지</h2><span class="grille"></span></div>
         <div class="pads" id="frames" role="tablist" aria-label="제작 단계"></div>
-        <div class="crt viewer"><div class="glass" id="detail" role="tabpanel" aria-live="polite"></div></div>
+        <div class="crt viewer"><div class="glass grain" id="detail" role="tabpanel" aria-live="polite"></div></div>
         <div class="deck">
           <button type="button" class="key" id="autoplay" aria-pressed="false">흐름 재생</button>
           <div><button type="button" class="knob" id="prev" aria-label="이전 단계">←</button><button type="button" class="knob" id="next" aria-label="다음 단계">→</button></div>
@@ -509,45 +575,27 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
     <section class="rack" id="toolkit" aria-labelledby="toolkit-h">
       <div class="mod s6"><div class="plate"><svg aria-hidden="true"><use href="#i-tool"/></svg><h2 id="toolkit-h">이 연수만의 두 가지 도구</h2><span class="grille"></span></div></div>
       <article class="mod s3 tool" data-door style="--t:var(--c1)">
-        <div class="cart"><small>내가 직접 제작</small><h3>나만의 Gemini 대본 스킬</h3><p>좋아하는 레퍼런스로 나만의 AI 대본 작가를 만듭니다.</p></div>
-        <ul class="feat"><li><i class="lamp on"></i>레퍼런스 → 스킬</li><li><i class="lamp on"></i>스킬 → 대본·콘티</li><li><i class="lamp on"></i>강사 예시 스킬 참고</li></ul>
+        <div class="cart"><small>나만의 스킬 만들기</small><h3>Gemini 대본 스킬</h3><p>좋아하는 레퍼런스로 나만의 AI 대본 작가를 만듭니다.</p></div>
       </article>
       <article class="mod s3 tool" data-door style="--t:var(--c2)">
-        <div class="cart"><small>강사 직접 제작</small><h3>강사 리믹스 Flow 도구</h3><p>Google Flow를 리믹스해 장면 제작을 편하게 만든 도구입니다.</p></div>
-        <ul class="feat"><li><i class="lamp on"></i>한국어 대사</li><li><i class="lamp on"></i>씬 구성·길이 추천</li><li><i class="lamp on"></i>캐릭터·목소리 일관성</li><li><i class="lamp on"></i>장면 연결·개별 수정</li></ul>
-        <p class="fine">이런 기능을 목표로 설계했으며, 실제 동작은 연수에서 시연합니다.</p>
+        <div class="cart"><small>나만의 장면 만들기</small><h3>Flow 리믹스 도구</h3><p>내가 쓴 대본을 한국어 대사가 있는 장면으로 만듭니다.</p></div>
       </article>
     </section>
 
     <section class="rack" id="factcheck" aria-labelledby="fc-h">
       <div class="mod s6" data-door>
-        <div class="plate"><svg aria-hidden="true"><use href="#i-check"/></svg><h2 id="fc-h">멋진 장면 다음은, 믿을 수 있는 내용.</h2><span class="grille"></span></div>
-        <p class="lead">1차시엔 대본을, 3차시엔 완성 영상을 가이드 원문과 대조하는 <b>이중 검증</b>.</p>
-        <div class="three">
-          <div class="well"><h3>1. 원문 근거 찾기</h3><p>에듀테크 가이드의 수칙·근거를 찾습니다.</p></div>
-          <div class="well"><h3>2. 영상과 비교</h3><p>대사·자막·장면을 네 단계로 판정합니다.</p></div>
-          <div class="well"><h3>3. 기록하고 판단</h3><p>근거 위치·영상 시간·수정 제안을 기록하고, 교사가 최종 판단합니다.</p></div>
-        </div>
-        <div class="judge">
-          <div class="well"><h3>검증 기록 예시</h3><div class="lines" id="lines"></div></div>
-          <div class="well"><ul class="lamps" id="lamps">
-            <li style="--l:var(--c2)"><i></i>일치</li><li style="--l:var(--c1)"><i></i>일부 불일치</li><li style="--l:var(--bad)"><i></i>불일치</li><li style="--l:#c9d3ce"><i></i>확인 불가</li>
-          </ul><p class="verdict" id="verdict" aria-live="polite"></p></div>
-        </div>
-        <p class="fine pad-t">AI 검증은 교사의 판단을 돕는 도구일 뿐, 내용의 정확성을 보증하지 않습니다.</p>
+        <div class="plate"><svg aria-hidden="true"><use href="#i-check"/></svg><h2 id="fc-h">영상 속 말, 사실일까?</h2><span class="grille"></span></div>
+        <div class="judge" id="judge"></div>
+        <p class="fine pad-t">AI가 가이드와 대조하고, 최종 판단은 교사가 합니다.</p>
       </div>
       <div class="mod s6 ending">
         <div class="well sc" style="padding:26px">
           <h3>영상 마지막 화면까지 책임 있게</h3>
-          <ul>
-            <li><b>출처 표기</b> — 자료명·발행기관·URL 또는 쪽수</li>
-            <li><b>서울특별시교육청 로고 + AI 생성 영상 안내</b></li>
-            <li><b>음악·이미지·영상 소스</b>의 이용 조건 점검</li>
-          </ul>
+          <p>출처, 교육청 로고, AI 생성 영상 안내를 넣어 마무리합니다.</p>
         </div>
         <figure>
           <div class="crt"><div class="glass"><img src="assets/ai-badge.png" width="1200" height="249" alt="서울특별시교육청 로고와 'AI 생성 영상 — 본 영상은 AI 기술을 활용해 제작되었습니다' 안내 배지" loading="lazy"></div></div>
-          <figcaption class="fine">3차시에 Google Vids로 엔딩 화면에 넣는 배지 예시. 로고 삽입은 교육청의 후원·인증을 뜻하지 않으며, 외부 공개 전 로고 사용 기준을 확인합니다.</figcaption>
+          <figcaption class="fine">엔딩 배지 예시. 교육청의 후원·인증을 뜻하지 않으며, 외부 공개 전 로고 사용 기준을 확인합니다.</figcaption>
         </figure>
       </div>
     </section>
@@ -558,9 +606,9 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
         <p class="lead">준비물은 노트북과 Google 계정이면 충분합니다.</p>
         <div class="bigsw" id="checks"></div>
         <div class="well gauge"><div class="g"><i id="ready-bar"></i></div><b id="ready-n" aria-live="polite"></b></div>
-        <p class="fine pad-t">유료 구독은 참가 필수 조건이 아닙니다. 다만 Google 기능은 계정 유형·이용 한도·생성 크레딧에 따라 제한될 수 있어, 그럴 땐 강사가 준비한 예비 자료로 실습을 이어갑니다.</p>
+        <p class="fine pad-t">유료 구독은 참가 필수 조건이 아닙니다. 다만 Google 기능은 계정 유형·이용 한도·생성 크레딧에 따라 제한될 수 있어, 그럴 땐 예비 자료로 실습을 이어갑니다.</p>
       </div>
-      <div class="mod s3"><div class="plate"><h3>실습에 쓰는 자료</h3></div><ul class="goods" id="get-list"></ul></div>
+      <div class="mod s3 fill"><div class="plate"><h3>실습에 쓰는 자료</h3></div><ul class="goods" id="get-list"></ul></div>
       <div class="mod s3 fill"><div class="plate"><h3>결과물</h3></div><ul class="reel">
         <li>나만의 Gemini 대본 스킬</li><li>원문과 대조한 대본·콘티</li><li>음악·엔딩 표기·검증까지 마친 교육영상 1편 (30~60초)</li><li>검증 기록</li>
       </ul></div>
@@ -639,10 +687,10 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-r
 const CONFIG = {
   instructor: '윤서희',
   organization: '',      // 운영기관 (확정 시)
-  schedule: '',          // 일시 (확정 시)
+  schedule: '12.17.(목)\u00a017:00 또는 12.19.(토)\u00a09:30', // 일시 (신청서 기준)
   place: '',             // 장소 (확정 시)
   contact: '',           // 문의 연락처 (운영자 제공 시)
-  applicationUrl: '',    // 신청 URL (확정 시)
+  applicationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSezF1QD5YKZBi3CIfuyxMbqOf4Szpb8EOAXjchZqo3uKI2MHg/viewform', // 신청 URL
   shareUrl: 'https://2026scene-to-cinema.vercel.app/', // 공문에 넣을 공개 주소 (QR·링크 복사에 사용)
   showPlannedResources: false, // true면 '준비 중' 자료도 준비 중 표시와 함께 노출
   sampleVideos: [
@@ -657,14 +705,10 @@ const CONFIG = {
       targetAudience:'', useCase:'도서관·자습 협업', message:'AI 결과를 함께 읽고 직접 정리', tools:'', process:'', captionsUrl:'' }
   ],
   resources: [
-    { id:'guide', status:'confirmed', label:'NotebookLM 분석용 원문 — AI·에듀테크 활용 가이드, 정책·장학자료' },
-    { id:'behance', status:'confirmed', label:'Behance 레퍼런스 모음' },
-    { id:'skill', status:'confirmed', label:'Gemini 대본 스킬 예시·템플릿 (연수생이 직접 제작)' },
-    { id:'flow', status:'confirmed', label:'강사 제작 Flow 리믹스 도구 활용 안내' },
-    { id:'verify', status:'confirmed', label:'Gemini 영상 검증 스킬 (강사 제공)' },
-    { id:'checklist', status:'confirmed', label:'원문 대조 체크리스트·검증 기록 양식' },
-    { id:'ending', status:'confirmed', label:'출처 표기 예시, 서울특별시교육청 로고·AI 생성 영상 스티커' },
-    { id:'spare', status:'confirmed', label:'편집 연습용 예비 영상·음원' }
+    { id:'guide', status:'confirmed', label:'AI·에듀테크 활용 가이드' },
+    { id:'behance', status:'confirmed', label:'Behance 레퍼런스' },
+    { id:'skill', status:'confirmed', label:'Gemini 대본·검증 스킬' },
+    { id:'checklist', status:'confirmed', label:'원문 대조 체크리스트' }
   ]
 };
 
@@ -698,12 +742,12 @@ const CHAPTERS = [
 const FAQ = [
   ['초보도 가능한가요?','네. 단계별로 따라 하는 실습입니다.'],
   ['무엇을 준비해야 하나요?','개인 노트북과 Google 계정만 준비하면 됩니다. 이어폰은 선택이며, 실습에 쓰는 자료는 연수 중에 함께 안내합니다.'],
-  ['유료 AI 서비스에 가입해야 하나요?','유료 구독은 참가 필수 조건이 아닙니다. 다만 생성 기능은 계정과 이용 한도에 따라 제한될 수 있어, 강사가 준비한 예비 결과물로 실습을 이어갈 수 있게 구성합니다.'],
-  ['Gemini 스킬을 직접 만드나요?','네. Behance 레퍼런스로 나만의 대본 스킬을 만들어 씁니다. 검증용 스킬은 강사가 따로 제공합니다.'],
+  ['유료 AI 서비스에 가입해야 하나요?','유료 구독은 참가 필수 조건이 아닙니다. 다만 생성 기능은 계정과 이용 한도에 따라 제한될 수 있어, 예비 결과물로 실습을 이어갈 수 있게 구성합니다.'],
+  ['Gemini 스킬을 직접 만드나요?','네. Behance 레퍼런스로 나만의 대본 스킬을 만들어 씁니다. 검증 단계에서는 검증용 스킬을 활용합니다.'],
   ['만든 영상이 원문 가이드와 맞는지 어떻게 확인하나요?','1차시엔 대본과 원문을, 3차시엔 영상과 원문을 대조합니다. 검증 스킬이 근거와 수정 후보를 보여 주고, 교사가 최종 확인합니다.'],
   ['출처와 AI 생성 사실은 어떻게 표시하나요?','3차시 Google Vids에서 음악을 넣은 뒤, 마지막 화면에 출처·서울특별시교육청 로고·AI 생성 영상 안내를 넣는 방법을 연습합니다.'],
   ['무엇을 완성하나요?','음악·엔딩 표기·원문 검증까지 마친 30~60초 교육영상 1편.'],
-  ['일정·신청은요?','확정되면 이 페이지에 공개합니다.']
+  ['일정·신청은요?','12월 17일(목) 17:00, 12월 19일(토) 9:30 중 하나를 골라 신청서에서 신청합니다.']
 ];
 
 const READY = ['개인 노트북','Google 계정','이어폰 (선택)'], READY_REQ = 2;
@@ -719,35 +763,82 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 async function copyText(t){ try { await navigator.clipboard.writeText(t); return true; } catch(e){ try { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } catch(e2){ return false; } } }
 
-/* ---------- 효과음: 기본은 꺼짐, 스위치를 켠 사람에게만 ---------- */
-let sound = store.get('sound', false), ac = null;
-function hit(freq, len, type, vol, slideTo){
-  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
-  o.type = type; o.frequency.setValueAtTime(freq, t); if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + len);
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+/* ---------- 효과음: 파일 없이 그때그때 합성. 기본은 켜짐, 오른쪽 아래 버튼으로 끔 ---------- */
+let sound = store.get('snd2', true), ac = null, out = null;
+const NOTE = [440, 494, 554, 659, 740, 880], any = () => NOTE[Math.floor(Math.random() * 5)];
+function audio(){
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination); }
+  if (ac.state === 'suspended') ac.resume();
+}
+function tone(type, len, vol, freq, delay = 0, to){
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(g).connect(out); o.start(t); o.stop(t + len + .02);
 }
 function noise(len, vol, cut){
   const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  s.buffer = b; f.type = 'bandpass'; f.frequency.value = cut; g.gain.value = vol; s.connect(f).connect(g).connect(ac.destination); s.start();
+  s.buffer = b; f.type = 'bandpass'; f.frequency.value = cut; g.gain.value = vol; s.connect(f).connect(g).connect(out); s.start();
 }
-function play(kind){
+const SND = {
+  tick: () => tone('sine', .3, .5, any()),
+  note: n => tone('sine', .38, .5, NOTE[n % 6]),
+  on: () => { tone('square', .1, .1, 554); tone('square', .1, .08, 740, .05); },
+  off: () => { tone('square', .1, .1, 554); tone('square', .1, .08, 370, .05); },
+  pop: () => { tone('sine', 1.2, .4, 554); tone('sine', 1.1, .22, 831, .07); },
+  clap: () => { noise(.13, 1.6, 1700); tone('sawtooth', .16, .22, 220, 0, 90); tone('sine', .9, .3, 659, .16); },
+  door: () => { noise(.5, .5, 380); tone('sine', .22, .5, 130, 0, 70); tone('sine', .3, .3, any(), .2); },
+  gear: () => noise(.025, .5, 2800),
+  hover: () => { noise(.018, .16, 2200); },
+  party: () => [440, 554, 659, 880, 1109].forEach((f, i) => tone('triangle', .5, .35, f, i * .09))
+};
+function play(kind, n){
   if (!sound) return;
-  try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-    if (kind === 'clap') { noise(.12, 1.1, 1700); hit(190, .09, 'square', .12, 90); }
-    else if (kind === 'door') { noise(.35, .22, 420); }
-    else if (kind === 'on') hit(520, .09, 'triangle', .16, 760);
-    else if (kind === 'off') hit(620, .09, 'triangle', .14, 380);
-    else { hit(260, .05, 'square', .05, 140); noise(.03, .25, 2600); }
-  } catch (e) {}
+  if (kind === 'hover' && (!ac || ac.state !== 'running')) return;
+  try { audio(); SND[kind](n); } catch (e) {}
+  if (kind !== 'hover' && kind !== 'gear' && !reduce) document.querySelector('.unit-top .grille').animate([{ opacity: 1, color: '#FFD9CE', transform: 'scale(1.1)' }, { opacity: .6, transform: 'none' }], 320);
 }
 function renderSound(){ document.querySelectorAll('[data-snd]').forEach(b => b.setAttribute('aria-pressed', sound)); }
-document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', () => { sound = !sound; store.set('sound', sound); renderSound(); play('on'); }));
+document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', () => { sound = !sound; store.set('snd2', sound); renderSound(); play('on'); }));
 renderSound();
-document.addEventListener('pointerdown', e => { if (e.target.closest('.key,.knob,.pad,.nav a,.dial,summary,.steps button,.line') && !e.target.closest('[data-snd]')) play('tick'); });
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest || e.target.closest('[data-snd]')) return;
+  const pad = e.target.closest('.pad'), tok = e.target.closest('.tok');
+  if (pad) play('note', +pad.dataset.i); else if (tok) play('note', tok.dataset.w * 2 - 2);
+  else if (e.target.closest('.key,.knob,.nav a,.dial,summary,.steps button')) play('tick');
+});
+/* 버튼 위로 올라가 눌릴 때 나는 아주 작은 딸깍 소리 */
+let hov = null;
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const b = e.target.closest('.key,.knob,.pad,.nav a,.dial,.tok,.tog,.lever,.doors,.bigsw label,.check');
+  if (b && b !== hov) play('hover'); hov = b;
+});
+
+/* ---------- 색 물결, 색종이, 나사 ---------- */
+function wave(n){
+  if (reduce) return;
+  for (let i = 0; i < 2; i++) { const w = document.createElement('i'); w.className = 'wave'; w.style.setProperty('--w', `var(--c${n})`); $('glass').append(w); setTimeout(() => w.remove(), 950); }
+}
+function party(x, y){
+  play('party'); if (reduce) return;
+  const col = ['#F3B63F', '#62C6A8', '#7DB6EE', '#F6EDD9', '#C93B23'];
+  for (let i = 0; i < 46; i++) {
+    const b = document.createElement('i'); b.className = 'bit'; b.style.cssText = `left:${x}px;top:${y}px;background:${col[i % 5]}`; document.body.append(b);
+    const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 260, dx = Math.cos(a) * d, dy = Math.sin(a) * d - 130, rot = Math.random() * 900 - 450;
+    b.animate([{ transform: 'translate(0,0) scale(.3)' }, { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity: 1, offset: .45, easing: 'ease-in' }, { transform: `translate(${dx * 1.15}px,${dy + 420}px) rotate(${rot * 2}deg)`, opacity: 0 }], { duration: 1300 + Math.random() * 600, easing: 'cubic-bezier(.1,.8,.3,1)' }).onfinish = () => b.remove();
+  }
+}
+document.querySelectorAll('.tok').forEach(t => t.addEventListener('click', () => wave(+t.dataset.w)));
+const screws = [...document.querySelectorAll('.scr')];
+screws.forEach((b, i) => b.addEventListener('click', () => {
+  b.turn = (b.turn || 0) + 180; b.style.setProperty('--r', b.turn + 'deg'); b.classList.add('t'); play('gear'); play('note', i);
+  if (screws.every(x => x.classList.contains('t'))) { const r = b.parentElement.getBoundingClientRect(); party(r.x + r.width / 2, r.y + r.height / 2); setTimeout(() => screws.forEach(x => x.classList.remove('t')), 1600); }
+}));
+{ const t = document.querySelector('.unit-top'); t.addEventListener('click', () => { t.classList.add('snap'); play('clap'); setTimeout(() => t.classList.remove('snap'), 260); }); }
+if (!reduce && matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => root.style.setProperty('--gx', ((e.clientX / innerWidth - .5) * 26).toFixed(1) + '%'), { passive: true });
 
 /* ---------- 예시 작품 ---------- */
 const liked = store.get('liked', {});
@@ -775,6 +866,7 @@ function openFilm(id){
   if (safeUrl(v.captionsUrl)) { const t = document.createElement('track'); t.kind='subtitles'; t.srclang='ko'; t.label='한국어'; t.src=safeUrl(v.captionsUrl); t.default=true; vid.appendChild(t); }
   $('dlg-body').innerHTML = [['학교급', v.schoolLevel], ['표현 스타일', v.style], ['길이', fmt(v.durationSeconds)], ['대상', v.targetAudience], ['활용 장면', v.useCase], ['핵심 메시지', v.message], ['사용 도구', v.tools], ['제작 과정', v.process]]
     .filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+  play('pop');
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   const p = vid.play(); if (p) p.catch(() => {});
 }
@@ -799,8 +891,8 @@ $('glass').innerHTML = CONFIG.sampleVideos.map(v => `<img src="${esc(safeUrl(v.s
 $('sw-chips').innerHTML = CONFIG.sampleVideos.map(v => `<button type="button" class="tog" data-s="${esc(v.id)}" aria-pressed="false"><span class="sw"></span><span>${esc(v.schoolLevel)} · ${esc(v.style)}</span></button>`).join('');
 function setStyle(id){
   swIdx = CONFIG.sampleVideos.findIndex(v => v.id === id); const v = CONFIG.sampleVideos[swIdx], g = $('glass');
-  g.querySelectorAll('img').forEach(d => d.classList.toggle('on', d.dataset.s === id));
-  g.classList.remove('zap'); void g.offsetWidth; g.classList.add('zap');
+  g.querySelectorAll('img').forEach(d => { d.classList.toggle('was', d.classList.contains('on') && d.dataset.s !== id); d.classList.toggle('on', d.dataset.s === id); });
+  wave(swIdx % 3 + 1);
   $('sw-chips').querySelectorAll('.tog').forEach(c => c.setAttribute('aria-pressed', c.dataset.s === id));
   $('sw-dl').innerHTML = (STYLE_NOTES[id] || []).map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
   $('screen').setAttribute('aria-label', `${v.schoolLevel} ${v.style} 예시 영상 재생`);
@@ -843,7 +935,7 @@ $('next').addEventListener('click', () => { stopAuto(); showStep(cur + 1); });
 $('autoplay').addEventListener('click', () => {
   if (auto) return stopAuto();
   $('autoplay').setAttribute('aria-pressed', 'true'); $('autoplay').classList.add('down'); $('autoplay').textContent = '멈춤';
-  showStep(0); auto = setInterval(() => { if (cur === STEPS.length - 1) return stopAuto(); showStep(cur + 1); play('tick'); }, 2600);
+  showStep(0); auto = setInterval(() => { if (cur === STEPS.length - 1) return stopAuto(); showStep(cur + 1); play('note', cur); }, 2600);
 });
 showStep(0);
 document.querySelectorAll('[data-step]').forEach(a => a.addEventListener('click', () => { stopAuto(); showStep(+a.dataset.step); }));
@@ -864,21 +956,17 @@ function setMinute(m){
   $('now-txt').innerHTML = `<small>${ci + 1}차시 ${si + 1}단계</small>${esc(c.steps[si][0])}`;
   range.setAttribute('aria-valuetext', `${m}분, ${ci + 1}차시 ${c.steps[si][0]}`);
 }
-range.addEventListener('input', () => setMinute(+range.value));
+let notch = 0;
+range.addEventListener('input', () => { setMinute(+range.value); const k = Math.floor(range.value / 5); if (k !== notch) { notch = k; play('gear'); } });
 const jump = b => { const c = CHAPTERS[+b.dataset.c]; range.value = c.start + c.steps.slice(0, +b.dataset.j).reduce((a, s) => a + s[1], 0); setMinute(+range.value); };
 $('chapters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) jump(b); });
 $('chapters').addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') jump(b); });
 setMinute(0);
 
 /* ---------- 검증 기록 예시 ---------- */
-const LOG = [['0:12', 'AI 답은 그대로 믿지 말고 확인해요', 0, '일치 · 가이드 ○쪽'], ['0:27', 'AI가 만든 그림은 마음대로 써도 돼요', 2, '불일치 · 대사 수정 제안']];
-$('lines').innerHTML = LOG.map((l, i) => `<button type="button" class="line" data-i="${i}"><time>${l[0]}</time><span>“${l[1]}”</span></button>`).join('');
-function judge(i){
-  [...$('lines').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  [...$('lamps').children].forEach((l, k) => l.classList.toggle('on', k === LOG[i][2])); $('verdict').textContent = LOG[i][3];
-}
-$('lines').addEventListener('click', e => { const b = e.target.closest('.line'); if (b) { judge(+b.dataset.i); play(LOG[+b.dataset.i][2] ? 'off' : 'on'); } });
-judge(0);
+const LOG = [['AI 답은 그대로 믿지 말고 확인해요', true], ['AI가 만든 그림은 마음대로 써도 돼요', false]];
+$('judge').innerHTML = LOG.map(([t, ok]) => `<button type="button" class="check" style="--l:var(--${ok ? 'c2' : 'bad'})"><i><svg aria-hidden="true"><use href="#i-${ok ? 'check' : 'cross'}"/></svg></i><b>${ok ? '맞아요' : '고쳐요'}</b><span>“${t}”</span></button>`).join('');
+$('judge').addEventListener('click', e => { const b = e.target.closest('.check'); if (!b) return; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); play(b === b.parentElement.firstElementChild ? 'on' : 'off'); });
 
 /* ---------- 준비물·자료 ---------- */
 $('get-list').innerHTML = CONFIG.resources.filter(r => r.status === 'confirmed' || CONFIG.showPlannedResources).map(r => {
@@ -892,7 +980,10 @@ function renderReady(){
   $('ready-n').textContent = req === READY_REQ ? '준비 완료!' : `필수 ${req} / ${READY_REQ}`;
   $('ready-bar').style.transform = `scaleX(${req / READY_REQ})`; store.set('ready2', on);
 }
-$('checks').addEventListener('change', e => { renderReady(); play(e.target.checked ? 'on' : 'off'); }); renderReady();
+$('checks').addEventListener('change', e => {
+  renderReady(); play(e.target.checked ? 'on' : 'off');
+  if (e.target.checked && +e.target.dataset.r < READY_REQ && $('ready-n').textContent === '준비 완료!') { const r = $('ready-n').getBoundingClientRect(); setTimeout(() => party(r.x + r.width / 2, r.y), 180); }
+}); renderReady();
 
 /* ---------- FAQ ---------- */
 $('faq-list').innerHTML = FAQ.map(f => `<details><summary><span>${esc(f[0])}</span></summary><p>${esc(f[1])}</p></details>`).join('');
@@ -902,7 +993,7 @@ const info = [['일시', CONFIG.schedule], ['장소', CONFIG.place], ['운영기
 const app = safeUrl(CONFIG.applicationUrl);
 $('apply-panel').innerHTML = `<h3>3차시 · 150분 · 교육영상 1편</h3><p class="muted">강사 ${esc(CONFIG.instructor)}</p>
   ${info.length ? `<dl>${info.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : '<p>일정·신청 방법은 확정 후 안내합니다.</p>'}
-  ${app ? `<p style="margin-top:14px"><a class="key y" href="${esc(app)}" target="_blank" rel="noopener">연수 신청하기</a></p>` : '<p class="wait"><i class="lamp on"></i>신청 안내 준비 중</p>'}`;
+  ${app ? `<p style="margin-top:14px"><a class="key y" href="${esc(app)}" target="_blank" rel="noopener">연수 신청하기</a></p><p class="muted" style="margin-top:14px">신청서에서 ‘상상을 장면으로, 장면을 영화로’를 골라 주세요.</p>` : '<p class="wait"><i class="lamp on"></i>신청 안내 준비 중</p>'}`;
 const shareUrl = safeUrl(CONFIG.shareUrl) || location.href.split('#')[0];
 $('share-url').textContent = shareUrl.replace(/^https?:\/\/|\/$/g, '');
 try { if (window.qrcode && /^https?:/.test(shareUrl)) { const q = qrcode(0, 'M'); q.addData(shareUrl); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }).replace('fill="white"', 'fill="none"').replace(/fill="black"/g, 'fill="#14201D"'); } } catch (e) {}
@@ -920,15 +1011,9 @@ function onScroll(){
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-/* ---------- 셔터: 화면에 들어오면 열리고, 먼저 눌러서 열 수도 있음 ---------- */
-const openDoor = (m, quiet) => { if (m.classList.contains('open')) return; m.classList.add('open'); if (!quiet) play('door'); };
+/* ---------- 셔터: 눌러야 열림 (키보드는 Tab으로 들어가면 열림) ---------- */
+const openDoor = m => { if (m.classList.contains('open')) return; m.classList.add('open'); play('door'); };
 function startConsole(delay){
-  const mods = [...document.querySelectorAll('[data-door]')];
-  if (reduce || !('IntersectionObserver' in window)) mods.forEach(m => openDoor(m, true));
-  else setTimeout(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => openDoor(e.target), 260); } }), { rootMargin: '0px 0px -22% 0px' });
-    mods.forEach(m => io.observe(m));
-  }, delay);
   if (!reduce) {
     swTimer = setInterval(() => setStyle(CONFIG.sampleVideos[(swIdx + 1) % CONFIG.sampleVideos.length].id), 4200);
     document.querySelector('.unit').addEventListener('pointerenter', stopStyles);
@@ -937,7 +1022,7 @@ function startConsole(delay){
 }
 document.querySelectorAll('[data-door]').forEach(m => {
   const d = document.createElement('div'); d.className = 'doors'; d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = '<i></i><i></i><b><svg><use href="#i-lock"/></svg></b>'; m.append(d);
+  d.innerHTML = `<i></i><i></i><span><b><svg><use href="#i-lock"/></svg></b><em>${esc(m.querySelector('h2,h3').textContent)}</em><small>눌러서 열기</small></span><u>눌러서 열기</u>`; m.append(d);
   d.addEventListener('click', () => openDoor(m));
   m.addEventListener('focusin', () => openDoor(m));
 });
