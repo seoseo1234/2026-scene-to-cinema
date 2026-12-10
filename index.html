@@ -256,11 +256,11 @@ input[type=range]::-moz-range-thumb{width:54px;height:36px;border-radius:6px;bor
 
 /* ---- 네 가지 역량 ---- */
 .dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
-.dial{background:var(--well);border-radius:8px;padding:26px 14px 22px;text-align:center;text-decoration:none;display:grid;justify-items:center;gap:5px}
+.dial{border:0;align-content:start;background:var(--well);border-radius:8px;padding:26px 14px 22px;text-align:center;text-decoration:none;display:grid;justify-items:center;gap:5px}
 .dial i{width:74px;height:74px;border-radius:50%;background:var(--t);color:var(--dark);font:400 24px/74px var(--disp);margin-bottom:17px;box-shadow:0 6px 0 var(--td),0 0 0 7px rgba(0,0,0,.16);transition:transform .12s,box-shadow .12s}
 .dial:hover i{transform:translateY(3px);box-shadow:0 3px 0 var(--td),0 0 0 7px rgba(0,0,0,.16)}
 .dial:active i{transform:translateY(6px);box-shadow:0 0 0 7px rgba(0,0,0,.16)}
-.dial p{font-size:15px;color:var(--muted)}
+.dial b{font-size:18px;font-weight:800;line-height:1.4}.dial span{font-size:15px;color:var(--muted)}
 
 /* ---- FAQ ---- */
 .faq{display:grid;gap:8px;margin-top:12px}
@@ -510,6 +510,8 @@ dialog[open]{animation:pop .42s cubic-bezier(.175,.885,.32,1.275)}
   .check:hover i{animation:nod .5s}.check:last-child:hover i{animation:shake .45s}
   .faq summary span{transition:transform .2s}.faq summary:hover span{transform:translateX(8px)}
 }
+.dial[aria-pressed=true] i{transform:translateY(7px);box-shadow:0 -7px 0 var(--ring) rgba(0,0,0,.18),0 0 34px color-mix(in srgb,var(--t) 65%,transparent)}
+.dial[aria-pressed=true] i::after{opacity:1;transform:rotate(120deg)}
 @keyframes beat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.35)}40%{transform:scale(1.1)}}
 @keyframes hum{from{opacity:.15}}
 @keyframes nod{35%{transform:translateY(9px)}70%{transform:translateY(-5px)}}
@@ -710,10 +712,10 @@ dialog[open]{animation:pop .42s cubic-bezier(.175,.885,.32,1.275)}
       <div class="mod s6" data-door>
         <div class="plate"><svg aria-hidden="true"><use href="#i-star"/></svg><h2 id="pillars-h">네 가지 역량</h2><span class="grille"></span></div>
         <div class="dials">
-          <a class="dial" href="#process" data-step="0" style="--t:var(--c1);--td:var(--c1d)"><i>분석</i><h3>정책을 읽는 힘</h3><p>문서 분석 → 슬라이드</p></a>
-          <a class="dial" href="#process" data-step="1" style="--t:var(--c2);--td:var(--c2d)"><i>기획</i><h3>디자인을 보는 눈</h3><p>레퍼런스 → 나만의 스킬</p></a>
-          <a class="dial" href="#toolkit" style="--t:var(--c3);--td:var(--c3d)"><i>제작</i><h3>전문가처럼 만드는 기술</h3><p>Flow 영상 + Vids 음악</p></a>
-          <a class="dial" href="#apply" style="--t:var(--paper);--td:#b3a88f"><i>확산</i><h3>학교 현장에 적용</h3><p>수업 활용 · 링크·QR 공유</p></a>
+          <button type="button" class="dial" aria-pressed="false" style="--t:var(--c1);--td:var(--c1d)"><i>분석</i><b>정책을 읽는 힘</b><span>문서 분석 → 슬라이드</span></button>
+          <button type="button" class="dial" aria-pressed="false" style="--t:var(--c2);--td:var(--c2d)"><i>기획</i><b>디자인을 보는 눈</b><span>레퍼런스 → 나만의 스킬</span></button>
+          <button type="button" class="dial" aria-pressed="false" style="--t:var(--c3);--td:var(--c3d)"><i>제작</i><b>전문가처럼 만드는 기술</b><span>Flow 영상 + Vids 음악</span></button>
+          <button type="button" class="dial" aria-pressed="false" style="--t:var(--paper);--td:#b3a88f"><i>확산</i><b>학교 현장에 적용</b><span>수업 활용 · 링크·QR 공유</span></button>
         </div>
       </div>
     </section>
@@ -909,7 +911,7 @@ document.addEventListener('pointerdown', e => {
   if (!e.target.closest || e.target.closest('[data-snd]')) return;
   const pad = e.target.closest('.pad'), tok = e.target.closest('.tok');
   if (pad) play('note', +pad.dataset.i); else if (tok) play('note', tok.dataset.w * 2 - 2);
-  else if (e.target.closest('.key,.knob,.nav a,.dial,summary,.steps button')) play('tick');
+  else if (e.target.closest('.key,.knob,.nav a,summary,.steps button')) play('tick');
 });
 /* 버튼 위로 올라가 눌릴 때 나는 아주 작은 딸깍 소리 */
 let hov = null;
@@ -1040,7 +1042,12 @@ $('autoplay').addEventListener('click', () => {
   showStep(0); auto = setInterval(() => { if (cur === STEPS.length - 1) return stopAuto(); showStep(cur + 1); play('note', cur); }, 2600);
 });
 showStep(0);
-document.querySelectorAll('[data-step]').forEach(a => a.addEventListener('click', () => { stopAuto(); showStep(+a.dataset.step); }));
+/* 네 가지 역량: 이동 없이 제자리에서 켜고 끔. 네 개를 다 켜면 색종이 */
+const dials = [...document.querySelectorAll('.dial')];
+dials.forEach((d, i) => d.addEventListener('click', () => {
+  const on = d.getAttribute('aria-pressed') !== 'true'; d.setAttribute('aria-pressed', on); if (on) play('note', i + 1); else play('off');
+  if (on && dials.every(x => x.getAttribute('aria-pressed') === 'true')) { const r = d.parentElement.getBoundingClientRect(); setTimeout(() => party(r.x + r.width / 2, r.y + 60), 200); }
+}));
 
 /* ---------- 150분 ---------- */
 $('leds').innerHTML = Array.from({ length: 30 }, (_, i) => `<i style="--t:var(--c${Math.floor(i / 10) + 1})"></i>`).join('');
